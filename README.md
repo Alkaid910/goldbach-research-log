@@ -43,6 +43,7 @@
 - [05 · Farey 末段 45% 筛上界（88a1aa9c）](docs/05-farey-45-percent.md)
 - [06 · Lean 环境、编译与公理复核](docs/06-environment.md)
 - [07 · 本轮任务台操作日志](docs/07-task-log.md)
+- [08 · 跨会话保留与明天继续](docs/08-tomorrow-plan.md)
 
 ## 一句话总结
 
