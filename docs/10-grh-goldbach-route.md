@@ -1,0 +1,61 @@
+# 10 · GRH 路线：dyadic shift 带的负部误差（`4d63a197`）
+
+**任务：** `L-goldbach-cut-4d63a19702e4921661ef4543`（1056 分，当前 lease 保留）。  
+**题意：** 对充分大的 \(k\)，在 \(e\in[k/4+1,k/2]\)、\(e\equiv k\pmod 2\)（即 \(3\mid 2^k-2^e\)）的子带上，
+中心窗内对数权素数对之和
+\[
+\sum_e R(2^k-2^e)
+\]
+不小于模型主项
+\[
+\sum_e \frac{4(2^k-2^e)}{3}
+-\frac{1}{10}\#\{e\}\,2^k .
+\]
+
+## 它属于哪条路线
+
+这是 `L-goldbach-binary-shift-dyadic-band-mass` 的切题。该父题的策略是：
+
+1. 主项下界：模型主项 \(\mathrm{main}(m)=4m/3\)（若 \(3\mid m\)）或 \(m/2\) 在带上的和足够大；
+2. 负部误差：\(\sum_e (R(m_e)-\mathrm{main}(m_e))_-\) 不超过 \(\frac{1}{10}\#\{e\}2^k\)；
+3. 两者相减得到正的线性平均质量。
+
+本题就是第 2 步。它不是“存在性”问题：例外密度（`GrhGoldbachExceptionDensity`）
+只保证大多数目标有表示，而这里每个 \(m_e\approx 2^k\) 的计数都必须接近主项 \(\sim 2^k\)，
+单个例外就会吃掉整个 \(0.1\cdot2^k\) 预算。因此需要**逐目标的 Goldbach 计数渐近式**。
+
+## 站内 GRH 模块能提供什么
+
+- `FrontierGrhMediumZones`：在 GRH 下证明中模/次弧的带符号地板
+  \(\mathrm{medCore}+\mathrm{medSkirt}\ge -\varepsilon n\)，以及 `eventual_cell_l2`。
+- `ExplicitModeledMajorFloor`：基主弧模型的下界
+  \[
+  \mathrm{modeledMajor}(n)\ge n/72 \quad(n\ge 10^6,\ n\text{ 偶}),
+  \]
+  其中 \(\mathrm{modeledMajor}\) 是 \(\sum_{q\le Q}\) 的 Ramanujan 系数乘核质量。
+- `FrontierGrhMediumZones` 内部的 `eventually_model_floor`：模型的另一条地板。
+
+**缺口：** 题目需要主项下界约 \(>4/3\cdot m\)。站内现有的 \(n/72\) 差约 96 倍；
+真实奇异级数对 \(3\mid m\) 约为
+\[
+\mathfrak S(m)=2C_2\prod_{p\mid m,p>2}\frac{p-1}{p-2}\ge 4C_2\approx 2.64,
+\]
+所以常数在数学上有很大提升空间，但 `ExplicitModeledMajorFloor` 的
+`arithmetic_floor` 只证了 \(W_1/3\)，离 \(4/3\) 还差 4 倍。
+
+## 具体下一步
+
+1. 把 `ExplicitModeledMajorFloor.arithmetic_floor` 的常数从 \(1/3\) 提升到 \(>4/3\)。
+   这等价于对 Euler 乘积
+   \[
+   \prod_{p\mid m}\frac{p}{p-1}\prod_{p\nmid m}\left(1-\frac{1}{(p-1)^2}\right)
+   \]
+   给出更好的下界，并控制 \(q>Q\) 的截断误差。
+2. 把提升后的主弧下界与 `FrontierGrhMediumZones` 的 GRH 次弧地板拼成
+   \(R(m)\ge \mathrm{main}(m)-o(m)\)。
+3. 对 \(e\in[k/4,k/2]\) 求和，误差 \(o(2^k)\) 远小于 \(0.1\cdot2^k\) 预算。
+
+## 现实评估
+
+这是一条比 Mertens 更有希望的路线：不需要未形式化的 Büthe 数值验证，只需要把
+站内已有的奇异级数/Euler 乘积估计做 sharp。但仍是一个多轮项目，本轮没有 submission。
