@@ -169,3 +169,31 @@ Lean 用 `norm_num [badFactor, Finset.prod_insert]` 直接核验。
 
 **剩余**：把“素数 \(\to\) 整数 \(p-1\)”的像集/子集装配写进 `EMF.lean`，
 替换 `negative_factors_lower_5` 的 \(4/3\) 为 \(6/5\)。这一步是有限集合操作，下一轮完成。
+## 2026-12-01 第五轮：3 ∣ n 的主弧下界到 3n/4（已核验）
+
+这一轮把上一轮的两块 Euler 乘积装配进了 `EMF.lean`：
+
+- `product_tail_le_sharp`：对素数 \(p\ge5\)，
+  \[
+  \prod_p\left(1+\frac1{(p-1)^2}\right)\le\frac65,
+  \]
+  证明按 \(p\le20\)（精确有限积 \(30776306405/27518828544\)）和 \(p>20\)
+  （映到整数 \(p-1\ge20\)，用 \(20/19\) 尾部）拆分；
+- `negative_factors_lower_5` 的常数从 \(2/3\) 提到 \(4/5\)；
+- `arithmetic_floor_three` 得到 \(\frac45 W_1\le\sum \mathrm{coeff}_q W_q\)；
+- 与精确 `kernelMass_floor` 组合，最终：
+
+```text
+∀ n ≥ 10^6, Even n → 3 ∣ n → 3 / 4 * ↑n ≤ (modeledMajor n).re
+```
+
+Lean 4.36.0 + Mathlib fc4f59e 编译通过，`#print axioms` 只有
+`[propext, Classical.choice, Quot.sound]`。这是原库 `n/72` 的 **54 倍**。
+
+**下一步**：sinc 比值 \(W(mq)/W(q)\ge\rho\)。现在 \(P=6/5\)，
+若 \(\rho=0.75\)，最终常数
+\[
+\frac23\cdot\frac45\cdot(1+\rho)(1+\rho/2)\cdot\rho
+\]
+（更准确地说，B 基座已是 \(2-P=4/5\)）在 \(\rho=0.75\) 时约 \(1.44>4/3\)，
+所以 sinc 积分只需 16 段左右的下界 \(I\ge0.75\)。
