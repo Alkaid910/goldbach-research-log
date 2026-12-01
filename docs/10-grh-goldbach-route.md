@@ -197,3 +197,27 @@ Lean 4.36.0 + Mathlib fc4f59e 编译通过，`#print axioms` 只有
 \]
 （更准确地说，B 基座已是 \(2-P=4/5\)）在 \(\rho=0.75\) 时约 \(1.44>4/3\)，
 所以 sinc 积分只需 16 段左右的下界 \(I\ge0.75\)。
+## 2026-12-01 主弧闭合：4n/3 下界（已核验）
+
+最终装配完成，Lean 4.36.0 + Mathlib fc4f59e 编译通过：
+
+```text
+∀ n ≥ 10^6, Even n → 3 ∣ n →
+  (4 / 3 : ℝ) * (n : ℝ) ≤ (modeledMajor n).re
+```
+
+`#print axioms` 只有 `[propext, Classical.choice, Quot.sound]`。
+
+装配分两层：
+
+1. `arithmetic_floor_seventeen_tenths`：
+   用 `signed_powerset_floor_two_three` 得
+   \(\frac45(1+\frac34+\frac12\cdot\frac34)W_1=\frac{17}{10}W_1\)
+   的下界，再用 `powerset_sum_le_union` 和 `reindex_denominators` 换回
+   \(\sum_{q\le Q}\mathrm{coeff}_q W_q\)。
+2. `kmass_floor_four_thirds`：
+   用 `ratio_two`、`ratio_three` 提供权重比，`kmass_floor_q` 给出
+   \(W_1\ge\frac45 n\)，于是
+   \[\frac{17}{10}\cdot\frac45 n=\frac{34}{25}n>\frac43 n.\]
+
+**主弧子目标到此闭合。** 整道题剩余的是次弧/深弧、中心窗限制和最终求和，不是主弧常数。
