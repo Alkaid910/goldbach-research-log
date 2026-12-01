@@ -109,7 +109,7 @@ R(m)\approx \frac{\mathfrak S(m)}{3}m.
 
 - **主弧：完成**（`4n/3` 已核验，可作为独立研究结果复用）。
 - **整题：未提交**；冻结陈述很可能为假，继续证明可能是在证假命题。
-- Lease：`L-goldbach-cut-4d63a19702e4921661ef4543`（按用户指示保留/待释放）。
+- Lease：`L-goldbach-cut-4d63a19702e4921661ef4543` 已于 2026-12-01 释放，原因 `statement_seems_false`（中心窗主项疑点，见第 3 节）。
 - 公开仓库只放数学描述和定理名；完整 Lean 研究文件在本地 `gb-research/emf/EMF.lean`。
 
 ## 6. 复现
