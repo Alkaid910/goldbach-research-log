@@ -59,3 +59,25 @@
 
 这是一条比 Mertens 更有希望的路线：不需要未形式化的 Büthe 数值验证，只需要把
 站内已有的奇异级数/Euler 乘积估计做 sharp。但仍是一个多轮项目，本轮没有 submission。
+## 2026-12-01 进展：主弧下界从 n/72 提到 n/4（已核验）
+
+把 `ExplicitModeledMajorFloor.lean` 复制出来，只改了两处：
+
+1. `hkm1` 不再只用 `kernelMass ≥ n/2`，而是用 `kernelMass_floor` 的精确形式
+   `kernelMass ≥ (n+1) - n/(2Q)`（`Q = log₂(n+2)² ≥ 361`）；
+2. 最终常数从 `n/72` 改为 `n/4`。
+
+结果在 Lean 4.36.0 + Mathlib fc4f59e 下编译通过：
+
+```text
+∀ n ≥ 10^6, Even n → (n : ℝ) / 4 ≤ (modeledMajor n).re
+```
+
+`#print axioms` 只有 `[propext, Classical.choice, Quot.sound]`。
+这是当前任务需要的主项下界方向上的第一个实质推进（原来 n/72，现在 n/4，18 倍）。
+
+**还没到题目的 4m/3。** 下一步是给 `arithmetic_floor` 加 `3 ∣ n` 条件：
+把素数 3 从负因子集 B 移到正因子集 G，B 的产品上界从 5/3 降到 4/3，
+常数可从 1/3 提到 2/3；再配合 `kernelMass ~ n` 可到约 2n/3。
+要到 4/3 还需要把 G 的 p=2,3 正因子乘性计入（需要 W(mq)/W(q) 的下界），
+这是下一轮的 Lean 工作。
