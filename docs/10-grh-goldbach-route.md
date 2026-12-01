@@ -81,3 +81,29 @@
 常数可从 1/3 提到 2/3；再配合 `kernelMass ~ n` 可到约 2n/3。
 要到 4/3 还需要把 G 的 p=2,3 正因子乘性计入（需要 W(mq)/W(q) 的下界），
 这是下一轮的 Lean 工作。
+## 2026-12-01 第二轮：3 ∣ n 时主弧下界 n/2（已核验）
+
+在上一轮 `n/4` 的基础上，新增了 3 可除的 `arithmetic_floor_three`：
+
+- 把素数 3 从负因子集 \(B\) 移到正因子集 \(G\)，\(B\) 现在只含 \(\ge 5\) 的素数；
+- 用 `product_tail_le`（\(\prod(1+\mathrm{bad})\le 4/3\)）替代 `product_bad_factors`（\(5/3\)），
+  `negative_factors_lower_5` 给出 \(2/3\,W_d\) 的下界；
+- `signed_powerset_floor_5` 保留 \(G\) 的正贡献，`arithmetic_floor_three` 得到
+  \[
+  \frac23 W_1 \le \sum_{q\le Q} \operatorname{coeff}_q W_q.
+  \]
+
+与精确的 `kernelMass_floor`（\(\ge (n+1)-n/(2Q)\)）组合，最终得到：
+
+```text
+∀ n ≥ 10^6, Even n → 3 ∣ n → (n : ℝ) / 2 ≤ (modeledMajor n).re
+```
+
+Lean 4.36.0 + Mathlib fc4f59e 编译通过，`#print axioms` 只有
+`[propext, Classical.choice, Quot.sound]`。这是原库 `n/72` 的 36 倍。
+
+**还差 4/3。** 下一步要把 \(p=2,3\) 的正因子乘性计入：
+需要 \(W(mq)/W(q)\ge \rho\)（\(m=2,3\)，\(\rho\ge 2/3\)），
+其中 \(W(q)=\operatorname{kernelMass}(\text{width }q)\)。
+若 \(\rho=2/3\)，则 \((1+1)(1+1/2)\cdot 2/3 \cdot (2/3)=4/3\)，
+正好接上题目主项。
