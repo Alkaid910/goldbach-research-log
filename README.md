@@ -45,6 +45,7 @@
 - [07 · 本轮任务台操作日志](docs/07-task-log.md)
 - [08 · 跨会话保留与明天继续](docs/08-tomorrow-plan.md)
 - [09 · Mertens 尾项的缺口：2026-12-01 复查](docs/09-mertens-gap-analysis.md)
+- [10 · GRH 路线：dyadic shift 带的负部误差](docs/10-grh-goldbach-route.md)
 
 ## 一句话总结
 
