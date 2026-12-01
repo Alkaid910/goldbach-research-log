@@ -136,3 +136,36 @@ Lean 4.36.0 + Mathlib fc4f59e 编译通过，`#print axioms` 只有
 1. 更紧的 `product_tail_le`（目标 \(P\le1.2\)）；
 2. 16–32 段的 sinc 积分下界（目标 \(\rho\ge0.75\)）。
 两者都是有限/初等计算，但工作量是多轮。
+## 2026-12-01 第四轮：更紧的 Euler 乘积（两块已核验）
+
+目标把 `product_tail_le` 的 \(P=4/3\) 压到 \(P\le6/5=1.2\)。
+
+**有限部分（已核验）**：对素数 \(p\le20\)，精确算出
+\[
+\prod_{p\in\{5,7,11,13,17,19\}}\left(1+\frac1{(p-1)^2}\right)
+=\frac{30776306405}{27518828544}\approx1.11837.
+\]
+Lean 用 `norm_num [badFactor, Finset.prod_insert]` 直接核验。
+
+**尾部（已核验）**：对整数 \(N\ge20\)，
+\[
+\prod_{n=20}^{N}\left(1+\frac1{n^2}\right)\le\frac{20}{19},
+\]
+证明用
+\[
+1+\frac1{n^2}\le\frac{n^2}{(n-1)(n+1)}
+\]
+和两个 telescoping 恒等式
+\[
+\prod_{n=20}^{N}\frac{n}{n-1}=\frac{N}{19},\qquad
+\prod_{n=20}^{N}\frac{n}{n+1}=\frac{20}{N+1}.
+\]
+两块都在 Lean 4.36.0 下编译通过（独立文件 `TailProd.lean`）。
+
+合并估计：
+\[
+1.11837\times\frac{20}{19}\approx1.17723<\frac65.
+\]
+
+**剩余**：把“素数 \(\to\) 整数 \(p-1\)”的像集/子集装配写进 `EMF.lean`，
+替换 `negative_factors_lower_5` 的 \(4/3\) 为 \(6/5\)。这一步是有限集合操作，下一轮完成。
