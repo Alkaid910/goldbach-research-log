@@ -46,6 +46,7 @@
 - [08 · 跨会话保留与明天继续](docs/08-tomorrow-plan.md)
 - [09 · Mertens 尾项的缺口：2026-12-01 复查](docs/09-mertens-gap-analysis.md)
 - [10 · GRH 路线：dyadic shift 带的负部误差](docs/10-grh-goldbach-route.md)
+- [11 · 任务 4d63a197 总结：主弧 4n/3 与中心窗疑点](docs/11-task-4d63a197-report.md)
 
 ## 一句话总结
 
