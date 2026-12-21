@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 4 道普通题，共获得 **193 分**。表中只计这四题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 7 道普通题，共获得 **369 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -8,8 +8,11 @@
 | 把一个格子拉宽，机器还能按原路线走吗？ | 20 | [TmSweepExpansion](lean/Conjectures/Goldbach/TmSweepExpansion.lean) | [6913a00](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6913a00edd2a11e5f95e27b768232bf7dfe5e819) |
 | 为什么只需检查七种控制模板？ | 21 | [TmSevenControlTemplates](lean/Conjectures/Goldbach/TmSevenControlTemplates.lean) | [dbac167](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/dbac1675f53e3487395e926665224c71d38fe156) |
 | 五次中心差分的大小由哪些步长控制？ | 130 | [RoughSharpFifthCenteredDifferenceBounds](lean/Conjectures/Goldbach/RoughSharpFifthCenteredDifferenceBounds.lean) | [496b8ef](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/496b8efa2174133f985422c97e48e5496731d122) |
+| 最多能区分多少个延迟目标？ | 20 | [TmDelayedCutTargetCapacity](lean/Conjectures/Goldbach/TmDelayedCutTargetCapacity.lean) | [ee45469](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ee454692fb8c330f768fad7a1e91b607bf4f50c5) |
+| 内存和返回次数如何共同限制容量？ | 25 | [TmAdaptiveMemoryReturnBudget](lean/Conjectures/Goldbach/TmAdaptiveMemoryReturnBudget.lean) | [a830211](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a8302112bcb64d9c05d4c2585959f4c3b1510a84) |
+| 特征乘积固定时，Jacobi 和怎样收缩？ | 131 | [RoughJacobiSumContractionAtFixedProduct](lean/Conjectures/Goldbach/RoughJacobiSumContractionAtFixedProduct.lean) | [8123a18](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8123a183e7f11944eb6072095c1b5e9ee7bad1b2) |
 
-前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。四项结果都没有证明整数哥德巴赫猜想。
+前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
 ## 1 · 降序试除
 
@@ -53,6 +56,36 @@ $$8\min(a,\delta)\min(b,\delta)\le K\le16\min(a,\delta)\min(b,\delta).$$
 
 [展开引理](lean/Conjectures/Goldbach/RoughSharpFifthCenteredDifferenceBounds/Profile.lean)先用 $f(t)+f(-t)=t^2$ 配对，把 32 项化成 6 项。最难的情形是 $b\le u\le a+b$。写 $x=a+b-u$，$y=\max(u-c,0)$，$z=\max(u-d,0)$，则 $K/8=2ab-x^2-y^2-z^2$。由 $0\le z\le y\le x$ 和 $x+y\le a$，三个平方的和至多为 $(x+y)^2\le ab$，得到所需下界。
 
+## 5 · 延迟返回时能认出多少个目标？
+
+把读头从右侧返回第 0 格时的状态依次记下。若机器有 $k$ 个状态，返回至多 $r$ 次，把短记录补成长度 $r$ 后，可能的记录至多有 $k^r$ 种。
+
+两个运行可能在不同时间结束，所以记录相同仍可能达到不同目标。证明让两次运行在左侧同步，越过右侧的整段往返。只要一方还没结束，两边当前可见的目标就相同。因此同一条补齐记录对应的目标集合按包含关系可比。取其中最大的集合，它包含这组每个输入自己的目标。若每次最多见到 $d$ 个目标，可区分的总数便满足 $n\le d k^r$。
+
+## 6 · 在不同位置使用内存，能多区分多少个输入？
+
+固定一条切口。每次运行只指定实际需要的初始辅助位，其他位置可以任意补全。如果两次运行的起始状态和位置相同，且部分赋值允许共同补全，两串返回状态就不可能一串是另一串的前缀。否则机器会在左侧同步重放，连终点的观测也相同。
+
+在[计数引理](lean/Conjectures/Goldbach/TmAdaptiveMemoryReturnBudget/Pack.lean)中，令 $s_{ij}$ 是第 $i$ 个输入在切口 $j$ 的辅助位数，$r_{ij}$ 是返回次数。对补全的位串应用 Kraft 不等式，得到每列 $\sum_i 2^{-s_{ij}} k^{-r_{ij}}\le kh$，其中 $h$ 是可选起始位置的数量。对每一行应用算术平均与几何平均不等式，得到
+
+$$n^m\le (kh)^m 2^B k^R.$$
+
+这里 $m$ 是切口数，$B$ 和 $R$ 分别是单次运行的辅助位与返回次数总预算。证明允许同一次运行在各切口花费不同的预算。
+
+这两题的返回模拟部分参考了 Goldbach Proofs 社区的 [TmReturnWordCapacity](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/TmReturnWordCapacity.lean)，沿用 Apache 2.0 许可证。
+
+## 7 · 把固定乘积的 Jacobi 和化成一次求值
+
+模素数 $p$ 工作，固定非零的 $N$。令 $J(\chi,\psi)$ 为 $\sum_x \chi(x)\psi(N-x)$ 的复共轭。只要两枚特征中有一枚非主，就有 $|J(\chi,\psi)|^2\le p$。[模平方上界的证明](lean/Conjectures/Goldbach/RoughJacobiSumContractionAtFixedProduct/Bound.lean)把变量换成 $x=Nt$，再区分一枚特征为主、两枚互逆和其余情况。这里参考了社区的 [SharpSingularSeriesRatios](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/SharpSingularSeriesRatios.lean)。
+
+第二步固定 $\chi\psi=\eta$。给定非零的 $n,m$，把 $\psi$ 换成 $\eta\chi^{-1}$ 并对 $\chi$ 求和。特征正交性只留下满足 $xm=n(N-x)$ 的项。
+
+- 如果 $n+m\ne 0$，唯一解是 $x=nN/(n+m)$，剩下的因子为 $(p-1)\eta((n+m)/N)$。
+- 如果 $n+m=0$，方程无解。右侧也为零，因为每个特征在零点的值都为零。
+- 如果 $n$ 或 $m$ 本来就是零，对应项直接消失。
+
+因此可以对任意复权重 $F(n,m)$ 使用这个公式。权重本身不取共轭。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -63,4 +96,4 @@ lake build
 lake env lean Check.lean
 ```
 
-[Check.lean](Check.lean) 导入四个成品定理并打印公理依赖。本次复核四者都只列出 `propext`、`Classical.choice`、`Quot.sound`。14 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+[Check.lean](Check.lean) 导入 7 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。20 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。

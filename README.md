@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**4 道普通题，合计 193 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**7 道普通题，合计 369 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -10,6 +10,9 @@
 | 纸带加宽后的直穿扫描 | 20 | [TmSweepExpansion.lean](verified/lean/Conjectures/Goldbach/TmSweepExpansion.lean) |
 | 七种控制模板的覆盖与分类 | 21 | [TmSevenControlTemplates.lean](verified/lean/Conjectures/Goldbach/TmSevenControlTemplates.lean) |
 | 五阶中心差分的双边界与等号情形 | 130 | [RoughSharpFifthCenteredDifferenceBounds.lean](verified/lean/Conjectures/Goldbach/RoughSharpFifthCenteredDifferenceBounds.lean) |
+| 延迟返回的目标容量 | 20 | [TmDelayedCutTargetCapacity.lean](verified/lean/Conjectures/Goldbach/TmDelayedCutTargetCapacity.lean) |
+| 自适应内存与返回次数的联合上界 | 25 | [TmAdaptiveMemoryReturnBudget.lean](verified/lean/Conjectures/Goldbach/TmAdaptiveMemoryReturnBudget.lean) |
+| 固定乘积下的 Jacobi 和收缩 | 131 | [RoughJacobiSumContractionAtFixedProduct.lean](verified/lean/Conjectures/Goldbach/RoughJacobiSumContractionAtFixedProduct.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
