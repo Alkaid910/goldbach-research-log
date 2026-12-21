@@ -8,6 +8,10 @@ import Conjectures.Goldbach.RoughJacobiSumContractionAtFixedProduct
 import Conjectures.Goldbach.TmErasedCutCost
 import Conjectures.Goldbach.TmOrbitIntersection
 import Conjectures.Goldbach.RoughEnergyOfScaledPrimeReciprocalDifferences
+import Conjectures.Goldbach.TmJointReadonlyProbeEntries
+import Conjectures.Goldbach.TmCopyReturnControlCoalescence
+import Conjectures.Goldbach.TmRetainedBitsRecoveryProfile
+import Conjectures.Goldbach.TmSingleScratchProbeOptimum
 
 #print axioms Conjectures.Goldbach.TmShiftedTrialCore
 #print axioms Conjectures.Goldbach.TmSweepExpansion
@@ -19,3 +23,7 @@ import Conjectures.Goldbach.RoughEnergyOfScaledPrimeReciprocalDifferences
 #print axioms Conjectures.Goldbach.TmErasedCutCost
 #print axioms Conjectures.Goldbach.TmOrbitIntersection
 #print axioms Conjectures.Goldbach.RoughEnergyOfScaledPrimeReciprocalDifferences
+#print axioms Conjectures.Goldbach.TmJointReadonlyProbeEntries
+#print axioms Conjectures.Goldbach.TmCopyReturnControlCoalescence
+#print axioms Conjectures.Goldbach.TmRetainedBitsRecoveryProfile
+#print axioms Conjectures.Goldbach.TmSingleScratchProbeOptimum

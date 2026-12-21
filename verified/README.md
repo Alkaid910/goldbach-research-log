@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 10 道普通题，共获得 **533 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 14 道普通题，共获得 **629 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -14,8 +14,12 @@
 | 擦除右侧纸带至少要走多少步？ | 21 | [TmErasedCutCost](lean/Conjectures/Goldbach/TmErasedCutCost.lean) | [1037966](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/103796693e322d894a105d07e8721092779fac04) |
 | 两条计算轨迹何时相遇？ | 22 | [TmOrbitIntersection](lean/Conjectures/Goldbach/TmOrbitIntersection.lean) | [f07eac5](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f07eac5fff7579a408e95cc191ada69b69304252) |
 | 同一个素数倒数差能有多少种表示？ | 121 | [RoughEnergyOfScaledPrimeReciprocalDifferences](lean/Conjectures/Goldbach/RoughEnergyOfScaledPrimeReciprocalDifferences.lean) | [7010fc0](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7010fc0ff1092de70d3cbfc7bf22bc26cba3d3bc) |
+| 多个只读入口能共用多少控制状态？ | 23 | [TmJointReadonlyProbeEntries](lean/Conjectures/Goldbach/TmJointReadonlyProbeEntries.lean) | [0d906ba](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0d906ba73a65a36290bc5f5bf44f8f7f0922c1cb) |
+| 把读到的位复制到途中，何时能合并控制态？ | 21 | [TmCopyReturnControlCoalescence](lean/Conjectures/Goldbach/TmCopyReturnControlCoalescence.lean) | [2730e1d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/2730e1dbe7e6bac5957bb3c944bd2f811cd434dd) |
+| 保存了几位信息，能省多少恢复时间？ | 25 | [TmRetainedBitsRecoveryProfile](lean/Conjectures/Goldbach/TmRetainedBitsRecoveryProfile.lean) | [6281c6c](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6281c6c0e997fc3db40ab5c03055cef8257ec25e) |
+| 只允许临时改写一格，最少需要多少个状态？ | 27 | [TmSingleScratchProbeOptimum](lean/Conjectures/Goldbach/TmSingleScratchProbeOptimum.lean) | [1aedbc1](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/1aedbc17b5c98b30fb9a9a6374831608369fdee0) |
 
-前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
+前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
 ## 1 · 降序试除
 
@@ -117,6 +121,40 @@ $$t\left(\frac1q-\frac1p\right)=\frac{t(p-q)}{pq}.$$
 
 若所有小于 $P^3$ 的正整数至多有 $D$ 个正约数，则每个值最多出现 $2D$ 次。对所有取值相同的有序对使用 $2xy\le x^2+y^2$，由对称性得到总权重上界 $2D\sum_x |w_x|^2$。这里允许任意有限三元组集合及复权重。
 
+## 11 · 多个只读入口能共用多少控制状态？
+
+每个入口对应一个不同的正距离 $r_i$，最大距离是 $R$。探测点以外全为空白。机器要在恰好 $2r_i$ 步后停在原点，用两个固定的终态报告读到的位。多个入口共用一张只读转移表时，最少需要
+
+$$\sum_i r_i + 2R + 1$$
+
+个状态。全零输入上的去程状态决定了还要走多少步才停，也决定了还有多少步才转向。因此不同距离的去程无法合并。最远入口的回程则需要两条倒数链，探测点本身可以共用一个折返状态。
+
+构造让较短的去程直接进入其中一条倒数链上的相应位置。这个位置在回程只会读到零，读一的指令可以用来切换到另一条链。这样一张表就能同时达到所有规定的时限。
+
+## 12 · 把读到的位复制到途中，何时能合并控制态？
+
+读头从原点走到第 $r$ 格，返回时把读到的位复制到第 $h$ 格，其中 $1\le h<r$。要求两条路径在第 $2r$ 步一起停机。如果希望从某时刻起，两种输入的控制态一直相同，最早只能从第 $2r-h+1$ 步开始。
+
+两条路径在去程经过第 $h$ 格时还没看见数据，所以在该格留下的内容相同。回程最后一次读它是在第 $2r-h$ 步。如果此时状态已经相同，写下的位也就相同，无法完成复制。
+
+构造使用 $r+4$ 个状态。去程给内部格做标记，单独跳过第 $h$ 格。回程沿途擦除标记，遇到缺口就写入数据，并立刻进入两路共用的清理状态。这个状态到原点读到零时直接停机。
+
+## 13 · 保存了几位信息，能省多少恢复时间？
+
+长度为 $m$ 的词前面有 $d$ 格空白，控制器在起步前最多保留 $h$ 位摘要。如果某组输入都能在 $2(d+t)$ 步内恢复整个词、还原纸带并返回原点，这组输入最多有 $2^{h+t}$ 种。
+
+往返步数限制了读头能到达的最远位置。摘要相同、前 $t$ 位也相同的两个词，会在可及范围内同步运行。即使允许临时改写，先停机的一路也会迫使另一路给出相同的答案。
+
+保留最后 $h$ 位，再去读前 $m-h$ 位，就能在 $2(d+m-h)$ 步内恢复每个词。若 $h=m$，摘要本身已包含整个词，可在零步时停机。代码也覆盖空词。
+
+## 14 · 只允许临时改写一格，最少需要多少个状态？
+
+回到单个距离 $r\ge5$ 的探测任务。每次运行最多允许一格偏离初始值，并且结束时必须复原。最少需要 $r+5$ 个状态。
+
+去程已经需要 $r$ 个读零右行的状态。两个答案还需要两个读零停机的状态。余下的关键是证明至少需要三个读零左行的状态。因为最多一格被标记，回程必有相邻的两个空白格。若只剩两个读零左行的状态，这两格上的两条路径会迫使它们的读零后继仍属于这两个状态。
+
+若第一格未被标记，机器就无法在原点停下。若第一格已标记，两条路径在第一格都必须擦除标记，其中一条指令又必须在探测点保留读到的一，产生矛盾。上界构造只标记第一格，另外使用一个折返状态、两个回扫状态和两个答案状态。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -127,4 +165,4 @@ lake build
 lake env lean Check.lean
 ```
 
-[Check.lean](Check.lean) 导入 10 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。28 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+[Check.lean](Check.lean) 导入 14 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。47 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。

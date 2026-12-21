@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**10 道普通题，合计 533 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**14 道普通题，合计 629 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -16,6 +16,10 @@
 | 擦除右侧纸带的越界成本 | 21 | [TmErasedCutCost.lean](verified/lean/Conjectures/Goldbach/TmErasedCutCost.lean) |
 | 两条计算轨迹的相遇条件与时间差 | 22 | [TmOrbitIntersection.lean](verified/lean/Conjectures/Goldbach/TmOrbitIntersection.lean) |
 | 放大后的素数倒数差与权重上界 | 121 | [RoughEnergyOfScaledPrimeReciprocalDifferences.lean](verified/lean/Conjectures/Goldbach/RoughEnergyOfScaledPrimeReciprocalDifferences.lean) |
+| 多个只读入口的最少状态数 | 23 | [TmJointReadonlyProbeEntries.lean](verified/lean/Conjectures/Goldbach/TmJointReadonlyProbeEntries.lean) |
+| 复制一位数据后的最早合并时刻 | 21 | [TmCopyReturnControlCoalescence.lean](verified/lean/Conjectures/Goldbach/TmCopyReturnControlCoalescence.lean) |
+| 保留摘要后的恢复时间 | 25 | [TmRetainedBitsRecoveryProfile.lean](verified/lean/Conjectures/Goldbach/TmRetainedBitsRecoveryProfile.lean) |
+| 单格暂写的最少状态数 | 27 | [TmSingleScratchProbeOptimum.lean](verified/lean/Conjectures/Goldbach/TmSingleScratchProbeOptimum.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
