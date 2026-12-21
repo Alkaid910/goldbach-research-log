@@ -12,6 +12,9 @@ import Conjectures.Goldbach.TmJointReadonlyProbeEntries
 import Conjectures.Goldbach.TmCopyReturnControlCoalescence
 import Conjectures.Goldbach.TmRetainedBitsRecoveryProfile
 import Conjectures.Goldbach.TmSingleScratchProbeOptimum
+import Conjectures.Goldbach.TmGraphColoringScanTraceCost
+import Conjectures.Goldbach.TmUnboundedMinimalScanConflict
+import Conjectures.Goldbach.TmMaskedScatterAndCleanup
 
 #print axioms Conjectures.Goldbach.TmShiftedTrialCore
 #print axioms Conjectures.Goldbach.TmSweepExpansion
@@ -27,3 +30,6 @@ import Conjectures.Goldbach.TmSingleScratchProbeOptimum
 #print axioms Conjectures.Goldbach.TmCopyReturnControlCoalescence
 #print axioms Conjectures.Goldbach.TmRetainedBitsRecoveryProfile
 #print axioms Conjectures.Goldbach.TmSingleScratchProbeOptimum
+#print axioms Conjectures.Goldbach.TmGraphColoringScanTraceCost
+#print axioms Conjectures.Goldbach.TmUnboundedMinimalScanConflict
+#print axioms Conjectures.Goldbach.TmMaskedScatterAndCleanup

@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**14 道普通题，合计 629 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**18 道普通题，合计 720 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -20,6 +20,10 @@
 | 复制一位数据后的最早合并时刻 | 21 | [TmCopyReturnControlCoalescence.lean](verified/lean/Conjectures/Goldbach/TmCopyReturnControlCoalescence.lean) |
 | 保留摘要后的恢复时间 | 25 | [TmRetainedBitsRecoveryProfile.lean](verified/lean/Conjectures/Goldbach/TmRetainedBitsRecoveryProfile.lean) |
 | 单格暂写的最少状态数 | 27 | [TmSingleScratchProbeOptimum.lean](verified/lean/Conjectures/Goldbach/TmSingleScratchProbeOptimum.lean) |
+| 图着色与扫描状态数 | 22 | [TmGraphColoringScanTraceCost.lean](verified/lean/Conjectures/Goldbach/TmGraphColoringScanTraceCost.lean) |
+| 任意大的最小扫描冲突集 | 23 | [TmUnboundedMinimalScanConflict.lean](verified/lean/Conjectures/Goldbach/TmUnboundedMinimalScanConflict.lean) |
+| 按掩码写入并清理纸带 | 21 | [TmMaskedScatterAndCleanup.lean](verified/lean/Conjectures/Goldbach/TmMaskedScatterAndCleanup.lean) |
+| 可重复执行的异或更新与最优时间 | 25 | [TmReentrantToggleExcursion.lean](verified/lean/Conjectures/Goldbach/TmReentrantToggleExcursion.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 

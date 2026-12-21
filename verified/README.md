@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 14 道普通题，共获得 **629 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 18 道普通题，共获得 **720 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -18,8 +18,12 @@
 | 把读到的位复制到途中，何时能合并控制态？ | 21 | [TmCopyReturnControlCoalescence](lean/Conjectures/Goldbach/TmCopyReturnControlCoalescence.lean) | [2730e1d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/2730e1dbe7e6bac5957bb3c944bd2f811cd434dd) |
 | 保存了几位信息，能省多少恢复时间？ | 25 | [TmRetainedBitsRecoveryProfile](lean/Conjectures/Goldbach/TmRetainedBitsRecoveryProfile.lean) | [6281c6c](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6281c6c0e997fc3db40ab5c03055cef8257ec25e) |
 | 只允许临时改写一格，最少需要多少个状态？ | 27 | [TmSingleScratchProbeOptimum](lean/Conjectures/Goldbach/TmSingleScratchProbeOptimum.lean) | [1aedbc1](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/1aedbc17b5c98b30fb9a9a6374831608369fdee0) |
+| 图着色需要多少扫描状态？ | 22 | [TmGraphColoringScanTraceCost](lean/Conjectures/Goldbach/TmGraphColoringScanTraceCost.lean) | [fdb61d0](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fdb61d061ec45767a119f249f2e8f5027c8d3b09) |
+| 能否构造任意大的最小冲突集？ | 23 | [TmUnboundedMinimalScanConflict](lean/Conjectures/Goldbach/TmUnboundedMinimalScanConflict.lean) | [f186e9e](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f186e9e9a968b706465fd21568891b620a17a522) |
+| 怎样把远端一位写到指定位置，再清除临时标记？ | 21 | [TmMaskedScatterAndCleanup](lean/Conjectures/Goldbach/TmMaskedScatterAndCleanup.lean) | [f81e142](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f81e142fd8a822dd7d874af68054f173a0bf0ba4) |
+| 一次异或更新后，机器能否直接再运行？ | 25 | [TmReentrantToggleExcursion](lean/Conjectures/Goldbach/TmReentrantToggleExcursion.lean) | [bf4ac6f](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/bf4ac6f90664e1898a2a62759c8eb32884cd2a3a) |
 
-前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
+前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
 ## 1 · 降序试除
 
@@ -155,6 +159,30 @@ $$\sum_i r_i + 2R + 1$$
 
 若第一格未被标记，机器就无法在原点停下。若第一格已标记，两条路径在第一格都必须擦除标记，其中一条指令又必须在探测点保留读到的一，产生矛盾。上界构造只标记第一格，另外使用一个折返状态、两个回扫状态和两个答案状态。
 
+## 15 · 图着色需要多少扫描状态？
+
+给定一张有 $m$ 条边的图，机器从每个顶点各自的入口开始，连续读零两轮。第一个输出标明新一轮的起点。读到编号为 $e$ 的边时，另一个输出必须把这条边的两个端点区分开。
+
+不同相位的状态不能共用，因为接下来写出轮首标记的时刻不同。固定一个相位，相邻顶点也不能共用状态，否则沿相同的后续转移走到这条边的测试时刻，就会给出相同结果。因此用 $k$ 个状态恰好等价于能用 $\lfloor k/m\rfloor$ 种颜色着色。反过来，把颜色和相位配对即可构造机器。自环也包含在这个论证里。
+
+## 16 · 能否构造任意大的最小冲突集？
+
+对每个 $k\ge 2$，输入的第一个一位于 $k+i$，其中 $i=0$ 或 $k/2<i\le k$。机器直行，遇到一时停下，报告 $i$ 是否为零。完整输入集需要 $k+1$ 个状态，去掉任一输入后 $k$ 个就足够。
+
+下界来自读零路径的周期性。若只有 $k$ 个状态，前 $k+1$ 个位置中必有重复。把这段周期反复向后推，取不超过 $k$ 的最远重复偏移，就会落入要求相反答案的区间。上界用模 $k+1$ 计数。删除正偏移 $j$ 后改用模 $j$ 计数，删除零偏移后则可统一报告否。
+
+## 17 · 怎样把远端一位写到指定位置，再清除临时标记？
+
+给定间距为 $r$ 的往返路线，在第 3 格到第 $r-1$ 格中选择目标。第 3 格必须选中，且不能连续漏选两格。用 $r+5$ 个状态和 $2r$ 步，就能把远端位复制到所有目标格，清空其他内部格，保留原点、远端和区间外的原始内容。
+
+去程把目标格置零，把跳过的格子置一。第 1、2 格构成唯一一对连续的一。回程只需记住远端位和上一格的标记，就可以逐格写入结果，并在读到这一对标记后恰好回到起态。
+
+## 18 · 一次异或更新后，机器能否直接再运行？
+
+第 $h$ 格存有 $a$，第 $r$ 格存有 $b$，中间满足 $2\le h$ 且 $h+1<r$。机器把第 $h$ 格换成 $a\oplus b$，保留 $b$，恢复全部其他格和起态。构造用 $r+6$ 个状态，恰好走 $2r$ 步，中途不会返回起态。
+
+去程在第 1 格和第 $h+1$ 格各留一个空位，保留第 $h$ 格的数据。回程见到第一个空位后，下一步专门处理数据位，避免把零数据当成标记。第二个空位通知机器回到起态。下界比较两条只在远端位不同的输入。若从未到达远端，它们就不可能在近端写下不同的结果。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -163,6 +191,7 @@ $$\sum_i r_i + 2R + 1$$
 lake exe cache get
 lake build
 lake env lean Check.lean
+lake env lean CheckToggle.lean
 ```
 
-[Check.lean](Check.lean) 导入 14 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。47 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。[Check.lean](Check.lean) 和 [CheckToggle.lean](CheckToggle.lean) 合计导入 18 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。54 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
