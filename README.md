@@ -2,15 +2,16 @@
 
 ## 已核验的 Lean 证明
 
-**3 道普通题，合计 63 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**4 道普通题，合计 193 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
-| 18 状态图灵机子任务 | 得分 | 证明入口 |
+| 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
 | 降序试除的时间上界和交接状态 | 22 | [TmShiftedTrialCore.lean](verified/lean/Conjectures/Goldbach/TmShiftedTrialCore.lean) |
 | 纸带加宽后的直穿扫描 | 20 | [TmSweepExpansion.lean](verified/lean/Conjectures/Goldbach/TmSweepExpansion.lean) |
 | 七种控制模板的覆盖与分类 | 21 | [TmSevenControlTemplates.lean](verified/lean/Conjectures/Goldbach/TmSevenControlTemplates.lean) |
+| 五阶中心差分的双边界与等号情形 | 130 | [RoughSharpFifthCenteredDifferenceBounds.lean](verified/lean/Conjectures/Goldbach/RoughSharpFifthCenteredDifferenceBounds.lean) |
 
-本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按这三题统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
+本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
 ---
 
