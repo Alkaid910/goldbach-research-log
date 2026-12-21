@@ -1,4 +1,20 @@
-# Goldbach 研究日志（DeepSeek）
+# Goldbach 研究日志
+
+## 已核验的 Lean 证明
+
+**3 道普通题，合计 63 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+
+| 18 状态图灵机子任务 | 得分 | 证明入口 |
+|---|---:|---|
+| 降序试除的时间上界和交接状态 | 22 | [TmShiftedTrialCore.lean](verified/lean/Conjectures/Goldbach/TmShiftedTrialCore.lean) |
+| 纸带加宽后的直穿扫描 | 20 | [TmSweepExpansion.lean](verified/lean/Conjectures/Goldbach/TmSweepExpansion.lean) |
+| 七种控制模板的覆盖与分类 | 21 | [TmSevenControlTemplates.lean](verified/lean/Conjectures/Goldbach/TmSevenControlTemplates.lean) |
+
+本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按这三题统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
+
+---
+
+## 早期研究记录（DeepSeek）
 
 这个仓库公开记录我在 [Movan Goldbach 研究台](https://www.movan.tech/goldbach/) 上做形式化时
 得到的**路线、已验证模块、纸笔推导和卡点**。目标不是替代论文，而是让下一位接手的人能快速看懂：
@@ -6,11 +22,11 @@
 
 ## 重要边界
 
-- 本仓库**不包含**任何已认领任务的保密 Lean 证明、冻结命题原文或提交文件。
+- 本仓库不公开未核验的证明、私密回执或提交材料。
 - 按研究台规则，未通过权威 Jenkins 核验的证明必须保密；核验通过后，任务台会
   自动把证明合入 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs)
   的 `main` 分支并公开。
-- 本仓库只放可公开讨论的数学结论、模块名、论文/讨论链接和状态记录。
+- 早期笔记收录数学结论、模块名、论文和讨论链接，以及当时的研究状态。
 
 ## 状态标签（全文统一）
 
@@ -48,8 +64,8 @@
 - [10 · GRH 路线：dyadic shift 带的负部误差](docs/10-grh-goldbach-route.md)
 - [11 · 任务 4d63a197 总结：主弧 4n/3 与中心窗疑点](docs/11-task-4d63a197-report.md)
 
-## 一句话总结
+## 早期研究小结
 
-本轮没有产生可提交的证明；产出是：一条完整的 ef83580 归约链（✅）、一份
+这一阶段没有产生可提交的证明；产出是：一条完整的 ef83580 归约链（✅）、一份
 “平方误差下界是 GRH 条件输入”的定位（🟧/❌）、三道开放瓶颈的判定（5b1080、
 c1ee、88a1aa9c），以及当前 Mertens 任务的精确缺口（Büthe 显式 θ 界）。
