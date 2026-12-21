@@ -5,6 +5,8 @@ import Conjectures.Goldbach.RoughSharpFifthCenteredDifferenceBounds
 import Conjectures.Goldbach.TmDelayedCutTargetCapacity
 import Conjectures.Goldbach.TmAdaptiveMemoryReturnBudget
 import Conjectures.Goldbach.RoughJacobiSumContractionAtFixedProduct
+import Conjectures.Goldbach.TmErasedCutCost
+import Conjectures.Goldbach.TmOrbitIntersection
 
 #print axioms Conjectures.Goldbach.TmShiftedTrialCore
 #print axioms Conjectures.Goldbach.TmSweepExpansion
@@ -13,3 +15,5 @@ import Conjectures.Goldbach.RoughJacobiSumContractionAtFixedProduct
 #print axioms Conjectures.Goldbach.TmDelayedCutTargetCapacity
 #print axioms Conjectures.Goldbach.TmAdaptiveMemoryReturnBudget
 #print axioms Conjectures.Goldbach.RoughJacobiSumContractionAtFixedProduct
+#print axioms Conjectures.Goldbach.TmErasedCutCost
+#print axioms Conjectures.Goldbach.TmOrbitIntersection

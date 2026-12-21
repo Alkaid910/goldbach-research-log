@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 7 道普通题，共获得 **369 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 9 道普通题，共获得 **412 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -11,8 +11,10 @@
 | 最多能区分多少个延迟目标？ | 20 | [TmDelayedCutTargetCapacity](lean/Conjectures/Goldbach/TmDelayedCutTargetCapacity.lean) | [ee45469](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ee454692fb8c330f768fad7a1e91b607bf4f50c5) |
 | 内存和返回次数如何共同限制容量？ | 25 | [TmAdaptiveMemoryReturnBudget](lean/Conjectures/Goldbach/TmAdaptiveMemoryReturnBudget.lean) | [a830211](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a8302112bcb64d9c05d4c2585959f4c3b1510a84) |
 | 特征乘积固定时，Jacobi 和怎样收缩？ | 131 | [RoughJacobiSumContractionAtFixedProduct](lean/Conjectures/Goldbach/RoughJacobiSumContractionAtFixedProduct.lean) | [8123a18](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8123a183e7f11944eb6072095c1b5e9ee7bad1b2) |
+| 擦除右侧纸带至少要走多少步？ | 21 | [TmErasedCutCost](lean/Conjectures/Goldbach/TmErasedCutCost.lean) | [1037966](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/103796693e322d894a105d07e8721092779fac04) |
+| 两条计算轨迹何时相遇？ | 22 | [TmOrbitIntersection](lean/Conjectures/Goldbach/TmOrbitIntersection.lean) | [f07eac5](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f07eac5fff7579a408e95cc191ada69b69304252) |
 
-前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
+前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
 ## 1 · 降序试除
 
@@ -86,6 +88,22 @@ $$n^m\le (kh)^m 2^B k^R.$$
 
 因此可以对任意复权重 $F(n,m)$ 使用这个公式。权重本身不取共轭。
 
+## 8 · 擦除右侧纸带至少要走多少步？
+
+考虑 18 状态的机器。读头从右侧出发，最终停在左侧，沿途右侧纸带全被擦成同一个空白符。题目还有一项分离假设，即充分大的素数输入不能到达同一终态。
+
+在每个切口记录左右两个方向越界后到达的控制状态。若两处记录相同，就能把它们之间的运行片段重复拼接，同时保留完整终态。两个切口的距离 $D$ 满足 $0<D<q$，其中 $q$ 是本次素数输入。由狄利克雷等差数列素数定理，$q+kD$ 中有任意大的素数，和分离假设矛盾。因此不同切口必须有不同记录。
+
+如果向右跨过某条切口 $j$ 次，就必须向左跨过 $j+1$ 次。这样的记录至多有 $18^{2j+1}$ 种。[分层计数引理](lean/Conjectures/Goldbach/TmErasedCutCost/Count.lean)对每一层统计还需要更多往返的切口数，得到总步数的下界。拼接引理改编自社区的 [TmEraseControllerBlocks](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/TmEraseControllerBlocks.lean)。
+
+## 9 · 两条计算轨迹何时相遇？
+
+机器按总和 $p+q$ 分行寻找素数对。当前行只搜索尚未检查的前缀，后续行每次将总和增加 2。如果一行找不到允许的素数对，就停在该行专属的终态。
+
+两条轨迹相遇，当且仅当起始总和奇偶性相同，而且直到较大的起始总和为止，双方对哪些行会被阻断的判断完全一致。证明还给出所有相遇时间对。从第一次相遇的 $(u,v)$ 起，两边都再走 $d$ 步，只要运行仍有定义，就得到一次相遇。反过来，每次相遇都来自这样的同步推进。
+
+[轨迹引理](lean/Conjectures/Goldbach/TmOrbitIntersection/Core.lean)没有预设偶数行一定能继续。若轨迹从不停机，它会经过无穷多个互异的行入口，因而不能重复状态。奇数行若能写成两个素数之和，必有一个素数是 2。选择足够大的奇合数再加 2，就能构造必定阻断的奇数行。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -96,4 +114,4 @@ lake build
 lake env lean Check.lean
 ```
 
-[Check.lean](Check.lean) 导入 7 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。20 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+[Check.lean](Check.lean) 导入 9 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。25 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
