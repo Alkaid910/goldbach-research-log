@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughHyperbolaErrorAtArbitraryResidues
+
+#print axioms Conjectures.Goldbach.RoughHyperbolaErrorAtArbitraryResidues
