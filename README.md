@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**22 道普通题，合计 1174 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**25 道普通题，合计 1594 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -28,6 +28,9 @@
 | 奇特征平移与差分 | 113 | [FerrNextPacketOddTranslate.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketOddTranslate.lean) |
 | 移位相关核的共轭 | 113 | [FerrNextPacketAdjointShift.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketAdjointShift.lean) |
 | 频差截断的 Schur 估计 | 115 | [FerrNextPacketGapSchur.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketGapSchur.lean) |
+| 三角权模型的均方误差 | 117 | [FerrNextTentModelRmsTransfer.lean](verified/lean/Conjectures/Goldbach/FerrNextTentModelRmsTransfer.lean) |
+| 近频项占优时相关和非零 | 151 | [FerrNextPacketNearFarWitness.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketNearFarWitness.lean) |
+| 偶特征反演 | 152 | [FerrNextPacketEvenInverse.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketEvenInverse.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 

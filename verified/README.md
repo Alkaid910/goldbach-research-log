@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 22 道普通题，共获得 **1174 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 25 道普通题，共获得 **1594 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -26,6 +26,9 @@
 | 奇特征为什么能把相关和写成两组差分？ | 113 | [FerrNextPacketOddTranslate](lean/Conjectures/Goldbach/FerrNextPacketOddTranslate.lean) | [872d17f](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/872d17fe500601c50086943c1c361687cc4ca872) |
 | 相关核取共轭后，移位怎样变化？ | 113 | [FerrNextPacketAdjointShift](lean/Conjectures/Goldbach/FerrNextPacketAdjointShift.lean) | [ab87677](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ab876776d2b9a08b577bc6a358d19d1967d4d6e4) |
 | 怎样用行和与列和控制远频项？ | 115 | [FerrNextPacketGapSchur](lean/Conjectures/Goldbach/FerrNextPacketGapSchur.lean) | [8d534c8](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8d534c881db65a9e632863296d249381a7f08a2f) |
+| 均方误差能否控制所有移位的相关误差？ | 117 | [FerrNextTentModelRmsTransfer](lean/Conjectures/Goldbach/FerrNextTentModelRmsTransfer.lean) | [bcd2f60](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/bcd2f605c85c668db3f1d10faf72f280701c3d1e) |
+| 怎样判断远频项无法抵消近频项？ | 151 | [FerrNextPacketNearFarWitness](lean/Conjectures/Goldbach/FerrNextPacketNearFarWitness.lean) | [82e88d3](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/82e88d3dfc9e7f023732a58ef47cba0977016baa) |
+| 只保留偶特征还能恢复什么？ | 152 | [FerrNextPacketEvenInverse](lean/Conjectures/Goldbach/FerrNextPacketEvenInverse.lean) | [6fa3b72](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6fa3b729ee37279034b039dc9556ef3cca4f9e4d) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -205,6 +208,18 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 只保留频差大于 $\delta$ 的项。指数因子模长为一，所以取绝对值后时间参数消失。再用 $2|a_j a_k|\le |a_j|^2+|a_k|^2$ 分开两个指标。若截断矩阵的绝对行和及列和都不超过 $B$，则远频项总量至多为 $B\sum_j |a_j|^2$。
 
+## 23 · 均方误差能否控制所有移位的相关误差？
+
+把真实谱记为 $F$，模型记为 $g$，误差为 $d=F-g$。展开相关和之差，得到两项交叉项及一项误差的自相关。特征群中的平移是双射，保留平方和。对三项分别使用柯西不等式，得到统一上界 $\varphi(N)(2AE+E^2)$。这里 $A$ 和 $E$ 分别控制真实谱和误差的均方根。
+
+## 24 · 怎样判断远频项无法抵消近频项？
+
+先把相关和展开为有序频率对之和，再按频差是否超过 $\delta$ 分成两部分。相位因子模长为一，所以所有远频项系数模长之和控制远频贡献。若近频和的模严格大于这个上界，两部分就无法相消。
+
+## 25 · 只保留偶特征还能恢复什么？
+
+先对全部移位做反演，得到 $\overline{H(-x)}H(x)$。把 $x$ 换成 $-x$ 会把这个乘积变成它的共轭。取两个表达式的平均，在特征一侧恰好消掉奇特征，在另一侧得到原乘积的实部。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -218,6 +233,9 @@ lake env lean CheckFerrNextTentPowerParseval.lean
 lake env lean CheckFerrNextPacketOddTranslate.lean
 lake env lean CheckFerrNextPacketAdjointShift.lean
 lake env lean CheckFerrNextPacketGapSchur.lean
+lake env lean CheckFerrNextTentModelRmsTransfer.lean
+lake env lean CheckFerrNextPacketNearFarWitness.lean
+lake env lean CheckFerrNextPacketEvenInverse.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 22 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。58 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 25 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。61 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。

@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.FerrNextTentModelRmsTransfer
+
+#print axioms Conjectures.Goldbach.FerrNextTentModelRmsTransfer

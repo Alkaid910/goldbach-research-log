@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.FerrNextPacketEvenInverse
+
+#print axioms Conjectures.Goldbach.FerrNextPacketEvenInverse
