@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.TmTernaryMinimalInconsistentFamilies
+
+#print axioms Conjectures.Goldbach.TmTernaryMinimalInconsistentFamilies

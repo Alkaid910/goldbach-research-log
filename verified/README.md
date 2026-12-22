@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 29 道普通题，共获得 **1680 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 30 道普通题，共获得 **1703 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -33,6 +33,7 @@
 | 有 $2k$ 个开关，最多能准确识别多少种完成状态？ | 20 | [TmUnorderedCompletionFamily](lean/Conjectures/Goldbach/TmUnorderedCompletionFamily.lean) | [f31c46d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f31c46d158c69cfc26b4bccf9d4cc2cbc0c7fd6a) |
 | 两个有限信号源的输出连续相同多久，才能保证一直相同是可能的？ | 23 | [TmTwoSourceObservationHorizon](lean/Conjectures/Goldbach/TmTwoSourceObservationHorizon.lean) | [997a3fe](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/997a3fe2df29041269b226c75c64f8bc32948786) |
 | 每步只改一位，怎样判断能否避开所有禁用组合？ | 24 | [TmPairExclusionReconfiguration](lean/Conjectures/Goldbach/TmPairExclusionReconfiguration.lean) | [a594645](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a5946456381c5c10dc970dbfffbe76fe3328d9a6) |
+| 一组约束整体无解，删去任意一条都有解，最多可以有几条？ | 23 | [TmTernaryMinimalInconsistentFamilies](lean/Conjectures/Goldbach/TmTernaryMinimalInconsistentFamilies.lean) | [1e2d12d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/1e2d12d1c2e36050ffd5b2678b60582e7bd2eec6) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -240,6 +241,10 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 如果第 $i$ 位的新值与第 $j$ 位的旧值冲突，第 $j$ 位就得先改。即使允许沿途重复修改，取各位第一次达到目标的时刻，也必须满足这些先后关系。反过来，按符合关系的次序逐位更新，两个旧值或两个新值的组合由端点的合法性保证，混合组合由次序保证。这样每个不同的位置只要改一次。
 
+## 30 · 一组约束整体无解，删去任意一条都有解，最多可以有几条？
+
+每个非空前缀取值为 0 或 1，每条路径要求沿途数值之和对 3 取余后等于指定颜色。若两棵首位不同的子树都出现了约束，可以分别借用删掉另一侧一条约束的解，再把它们合起来。因此所有路径首位相同，长度为 $h+1$ 时最多有 $2^h$ 条。取首位为 0 的所有路径，颜色定为尾部的 1 的个数加 2 再对 3 取余。沿每个前缀的赋值选择下一位，必然撞上一条不满足要求的路径。反过来，删掉一条路径后，沿它选择下一位，一旦分叉便按当前余数修正，就能同时满足所有剩余约束。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -260,6 +265,7 @@ lake env lean CheckTmJointOrbitObservationCost.lean
 lake env lean CheckTmUnorderedCompletionFamily.lean
 lake env lean CheckTmTwoSourceObservationHorizon.lean
 lake env lean CheckTmPairExclusionReconfiguration.lean
+lake env lean CheckTmTernaryMinimalInconsistentFamilies.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 29 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。65 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 30 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。66 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
