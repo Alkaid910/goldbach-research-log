@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 25 道普通题，共获得 **1594 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 29 道普通题，共获得 **1680 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -29,6 +29,10 @@
 | 均方误差能否控制所有移位的相关误差？ | 117 | [FerrNextTentModelRmsTransfer](lean/Conjectures/Goldbach/FerrNextTentModelRmsTransfer.lean) | [bcd2f60](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/bcd2f605c85c668db3f1d10faf72f280701c3d1e) |
 | 怎样判断远频项无法抵消近频项？ | 151 | [FerrNextPacketNearFarWitness](lean/Conjectures/Goldbach/FerrNextPacketNearFarWitness.lean) | [82e88d3](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/82e88d3dfc9e7f023732a58ef47cba0977016baa) |
 | 只保留偶特征还能恢复什么？ | 152 | [FerrNextPacketEvenInverse](lean/Conjectures/Goldbach/FerrNextPacketEvenInverse.lean) | [6fa3b72](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6fa3b729ee37279034b039dc9556ef3cca4f9e4d) |
+| 几条输出序列能否共用一个有限状态系统？ | 19 | [TmJointOrbitObservationCost](lean/Conjectures/Goldbach/TmJointOrbitObservationCost.lean) | [9679869](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/96798697f46c5a4781f068a6bc93895cc5664223) |
+| 有 $2k$ 个开关，最多能准确识别多少种完成状态？ | 20 | [TmUnorderedCompletionFamily](lean/Conjectures/Goldbach/TmUnorderedCompletionFamily.lean) | [f31c46d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f31c46d158c69cfc26b4bccf9d4cc2cbc0c7fd6a) |
+| 两个有限信号源的输出连续相同多久，才能保证一直相同是可能的？ | 23 | [TmTwoSourceObservationHorizon](lean/Conjectures/Goldbach/TmTwoSourceObservationHorizon.lean) | [997a3fe](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/997a3fe2df29041269b226c75c64f8bc32948786) |
+| 每步只改一位，怎样判断能否避开所有禁用组合？ | 24 | [TmPairExclusionReconfiguration](lean/Conjectures/Goldbach/TmPairExclusionReconfiguration.lean) | [a594645](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a5946456381c5c10dc970dbfffbe76fe3328d9a6) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -220,6 +224,22 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 先对全部移位做反演，得到 $\overline{H(-x)}H(x)$。把 $x$ 换成 $-x$ 会把这个乘积变成它的共轭。取两个表达式的平均，在特征一侧恰好消掉奇特征，在另一侧得到原乘积的实部。
 
+## 26 · 几条输出序列能否共用一个有限状态系统？
+
+每走到一个状态，随后全部输出就由这个状态确定。因此，两段不同的未来序列需要两个不同的状态。反过来，把所有序列中出现过的不同尾序列各自分配到一个状态。当前输出取首项，下一步删去首项。这样恰好用完所需的状态，多余状态可以原地不动。
+
+## 27 · 有 $2k$ 个开关，最多能准确识别多少种完成状态？
+
+把已经打开的开关记为一个集合。如果某个目标集合严格包含另一个目标，打开较大目标的一部分就会提前报告较小目标。所有目标因此构成反链，Sperner 定理给出上界 $\binom{2k}{k}$。从所有大小恰为 $k$ 的集合中选取目标，只有精确匹配时才报告，就能达到上界。
+
+## 28 · 两个有限信号源的输出连续相同多久，才能保证一直相同是可能的？
+
+若两张图分别有 $m$ 和 $n$ 个顶点，连续匹配 $mn$ 条边会经过 $mn+1$ 个顶点对。重复的一对之间形成可以无限重放的共同标记路径。这个界还不能再缩短。让第一张图每走 $m$ 步产生一次进位，让第二张图只接受至多 $n-1$ 次进位，就能匹配 $mn-1$ 步，却不可能一直走下去。
+
+## 29 · 每步只改一位，怎样判断能否避开所有禁用组合？
+
+如果第 $i$ 位的新值与第 $j$ 位的旧值冲突，第 $j$ 位就得先改。即使允许沿途重复修改，取各位第一次达到目标的时刻，也必须满足这些先后关系。反过来，按符合关系的次序逐位更新，两个旧值或两个新值的组合由端点的合法性保证，混合组合由次序保证。这样每个不同的位置只要改一次。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -236,6 +256,10 @@ lake env lean CheckFerrNextPacketGapSchur.lean
 lake env lean CheckFerrNextTentModelRmsTransfer.lean
 lake env lean CheckFerrNextPacketNearFarWitness.lean
 lake env lean CheckFerrNextPacketEvenInverse.lean
+lake env lean CheckTmJointOrbitObservationCost.lean
+lake env lean CheckTmUnorderedCompletionFamily.lean
+lake env lean CheckTmTwoSourceObservationHorizon.lean
+lake env lean CheckTmPairExclusionReconfiguration.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 25 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。61 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 29 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。65 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。

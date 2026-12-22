@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.TmPairExclusionReconfiguration
+
+#print axioms Conjectures.Goldbach.TmPairExclusionReconfiguration

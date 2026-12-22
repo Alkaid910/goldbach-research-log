@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.TmJointOrbitObservationCost
+
+#print axioms Conjectures.Goldbach.TmJointOrbitObservationCost
