@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 39 道普通题，共获得 **2938 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 40 道普通题，共获得 **2983 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -43,6 +43,7 @@
 | 已知单轮商余扫描正确，整段程序会在哪一步找到最小因子或确认素数？ | 7 | [TmInwardFactorScan](lean/Conjectures/Goldbach/TmInwardFactorScan.lean) | [0d35d7b](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0d35d7beaa273ababe72b6c7b603c57c27733d02) |
 | 两组三元组产生多少相同频率？频率不同的时候，模数与频率差的最大公约数平均有多大？ | 54 | [RoughAverageGcdOfCrossProductDifferences](linked/lean/Conjectures/Goldbach/RoughAverageGcdOfCrossProductDifferences.lean) | [c6293fb](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c6293fb9ee5b486f1e49774faf3f4d9177ab221b) |
 | 不同模数的逆元指数和叠加时，怎样同时控制短区间波动和长区间的平均项？ | 294 | [RoughMeanSquareOfInversePhasesAtMixedModuli](linked/lean/Conjectures/Goldbach/RoughMeanSquareOfInversePhasesAtMixedModuli.lean) | [b04fe96](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b04fe96c6c45c4ca86a57373a2a00e3c9085a6bb) |
+| 只掌握短子集上的上界，怎样同时限制加权总量和固定大小的行数？ | 45 | [RoughShortSubsetIncidenceAndRankMoments](lean/Conjectures/Goldbach/RoughShortSubsetIncidenceAndRankMoments.lean) | [d25e26f](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d25e26f76494a477b703b17c4bc141f775cc5ead) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -294,6 +295,10 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 展开平方后，把两个相位放到公共模数 q·u₁·v₁ 上。用模逆元恒等式和互素消去，把新系数的公因数控制在交叉差允许的范围内。再用不完全 Kloosterman 和估计、分部求和与约数界，对所有长度统一估计。
 
+## 40 · 只掌握短子集上的上界，怎样同时限制加权总量和固定大小的行数？
+
+把每行的元素集合拆成子集，给每个子集乘上阈值减去总代价。超过阈值的项都非正，删掉它们得到上界。按子集大小取指数权时，把所有元素的贡献相乘就能得到完整的权和。固定子集大小时，标出一个元素再删除它，便能算出每个元素被计入了多少次。最后，把互不重复的有序选法放宽到所有有序选法，得到阶乘形式的上界。
+
 ## 本地复核
 
 下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -319,9 +324,10 @@ lake env lean CheckRoughFirstFailureOfADivisorDensityCondition.lean
 lake env lean CheckRoughSharpCriterionForSeveralFactorCapacities.lean
 lake env lean CheckTmShiftedFactorScan.lean
 lake env lean CheckTmInwardFactorScan.lean
+lake env lean CheckRoughShortSubsetIncidenceAndRankMoments.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 39 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。152 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 40 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。156 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
 
 ## 社区依赖复核
 
