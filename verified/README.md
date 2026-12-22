@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 30 道普通题，共获得 **1703 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 31 道普通题，共获得 **2128 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -34,6 +34,7 @@
 | 两个有限信号源的输出连续相同多久，才能保证一直相同是可能的？ | 23 | [TmTwoSourceObservationHorizon](lean/Conjectures/Goldbach/TmTwoSourceObservationHorizon.lean) | [997a3fe](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/997a3fe2df29041269b226c75c64f8bc32948786) |
 | 每步只改一位，怎样判断能否避开所有禁用组合？ | 24 | [TmPairExclusionReconfiguration](lean/Conjectures/Goldbach/TmPairExclusionReconfiguration.lean) | [a594645](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a5946456381c5c10dc970dbfffbe76fe3328d9a6) |
 | 一组约束整体无解，删去任意一条都有解，最多可以有几条？ | 23 | [TmTernaryMinimalInconsistentFamilies](lean/Conjectures/Goldbach/TmTernaryMinimalInconsistentFamilies.lean) | [1e2d12d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/1e2d12d1c2e36050ffd5b2678b60582e7bd2eec6) |
+| 固定移位除以 3 的余数后，剩下的素数对总权重仍有多大？ | 425 | [FerrLagBalancedClass](linked/lean/Conjectures/Goldbach/FerrLagBalancedClass.lean) | [fef6f40](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fef6f40e5535160eb3c26672c37ad94f4cdf44ce) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -245,9 +246,17 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 每个非空前缀取值为 0 或 1，每条路径要求沿途数值之和对 3 取余后等于指定颜色。若两棵首位不同的子树都出现了约束，可以分别借用删掉另一侧一条约束的解，再把它们合起来。因此所有路径首位相同，长度为 $h+1$ 时最多有 $2^h$ 条。取首位为 0 的所有路径，颜色定为尾部的 1 的个数加 2 再对 3 取余。沿每个前缀的赋值选择下一位，必然撞上一条不满足要求的路径。反过来，删掉一条路径后，沿它选择下一位，一旦分叉便按当前余数修正，就能同时满足所有剩余约束。
 
+## 31 · 固定移位除以 3 的余数后，剩下的素数对总权重仍有多大？
+
+取充分大的偶数 $n$，令 $L=\lfloor(\log_2 n)/20\rfloor$。从 $2^1,\dots,2^L$ 中选出五个不同的数，记它们的和为 $d$。对每个 $r\in\{0,1,2\}$ 且 $r\ne n\bmod 3$，把所有 $d\equiv r\pmod 3$ 对应的有序素数对 $p+q=n-d$ 的权重 $\log p\log q$ 相加。这个和至少是 $c\,nL^5$，两个允许的余类可以共用同一个正常数 $c$。
+
+证明先允许指数重复，并保留顺序。因为 $2^j\equiv(-1)^j\pmod 3$，五个指数中有 $k$ 个偶数时，移位的余数由 $2k-5$ 决定。我把模 3 条件与其他小素数条件分开，分别估计奇、偶指数产生的分布，借助社区已核验的素数相关和与矩估计，为每个允许的余类选出贡献足够大的部分。最后扣除含重复指数的五元组，再用二进制展开的唯一性消去排列造成的重复计数。
+
+结果允许在两个素数之外再加五个 2 的幂。它没有给出任意充分大偶数只用两个素数的表示。
+
 ## 本地复核
 
-安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
+下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
 
 ```sh
 lake exe cache get
@@ -268,4 +277,30 @@ lake env lean CheckTmPairExclusionReconfiguration.lean
 lake env lean CheckTmTernaryMinimalInconsistentFamilies.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 30 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。66 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 31 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。108 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+
+## 社区依赖复核
+
+### FerrLagBalancedClass
+
+主文件和 41 个辅助文件与[上游公开提交](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fef6f40e5535160eb3c26672c37ad94f4cdf44ce)一致，另用到社区的 239 个已核验模块。社区模块由各自作者完成，未算入我的源码或积分。清单分别记录[本题文件](linked/FerrLagBalancedClass/Source-SHA256SUMS)和[社区依赖](linked/FerrLagBalancedClass/Import-SHA256SUMS)的 SHA-256。
+
+从本仓库的 `verified/` 目录出发，在独立的临时目录里取出上游工程。以下命令会对照清单校验两组文件，再用上游锁定的依赖编译定理。首次构建可能需要较长时间。
+
+```sh
+(
+  set -e
+  workdir=$(mktemp -d)
+  checks="$PWD/linked/FerrLagBalancedClass"
+  git init -q "$workdir"
+  git -C "$workdir" fetch --depth=1 https://github.com/CGandGameEngineLearner/goldbach-proofs.git fef6f40e5535160eb3c26672c37ad94f4cdf44ce
+  git -C "$workdir" checkout --detach FETCH_HEAD
+  cd "$workdir"
+  shasum -a 256 -c "$checks/Source-SHA256SUMS"
+  shasum -a 256 -c "$checks/Import-SHA256SUMS"
+  cd lean
+  lake exe cache get
+  lake build Conjectures.Goldbach.FerrLagBalancedClass
+  lake env lean "$checks/CheckFerrLagBalancedClass.lean"
+)
+```
