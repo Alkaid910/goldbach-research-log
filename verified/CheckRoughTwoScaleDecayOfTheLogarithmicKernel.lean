@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughTwoScaleDecayOfTheLogarithmicKernel
+
+#print axioms Conjectures.Goldbach.RoughTwoScaleDecayOfTheLogarithmicKernel
