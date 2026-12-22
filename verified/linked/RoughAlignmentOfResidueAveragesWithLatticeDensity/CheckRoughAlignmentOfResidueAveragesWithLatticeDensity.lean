@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughAlignmentOfResidueAveragesWithLatticeDensity
+
+#print axioms Conjectures.Goldbach.RoughAlignmentOfResidueAveragesWithLatticeDensity

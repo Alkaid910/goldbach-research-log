@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughFirstFailureOfADivisorDensityCondition
+
+#print axioms Conjectures.Goldbach.RoughFirstFailureOfADivisorDensityCondition

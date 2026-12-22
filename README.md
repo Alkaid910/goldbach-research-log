@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**31 道普通题，合计 2128 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**34 道普通题，合计 2281 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -37,6 +37,9 @@
 | 成对禁用约束下的最短翻转路径 | 24 | [TmPairExclusionReconfiguration.lean](verified/lean/Conjectures/Goldbach/TmPairExclusionReconfiguration.lean) |
 | 二叉树上模三路径约束的极限规模 | 23 | [TmTernaryMinimalInconsistentFamilies.lean](verified/lean/Conjectures/Goldbach/TmTernaryMinimalInconsistentFamilies.lean) |
 | 五个互异的 2 的幂与素数对的模三分类下界 | 425 | [FerrLagBalancedClass.lean](verified/linked/lean/Conjectures/Goldbach/FerrLagBalancedClass.lean) |
+| 约数密度条件的首次失效 | 48 | [RoughFirstFailureOfADivisorDensityCondition.lean](verified/lean/Conjectures/Goldbach/RoughFirstFailureOfADivisorDensityCondition.lean) |
+| 多因子分解的容量判据 | 57 | [RoughSharpCriterionForSeveralFactorCapacities.lean](verified/lean/Conjectures/Goldbach/RoughSharpCriterionForSeveralFactorCapacities.lean) |
+| 剩余类平均与格点密度 | 48 | [RoughAlignmentOfResidueAveragesWithLatticeDensity.lean](verified/linked/lean/Conjectures/Goldbach/RoughAlignmentOfResidueAveragesWithLatticeDensity.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 

@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughSharpCriterionForSeveralFactorCapacities
+
+#print axioms Conjectures.Goldbach.RoughSharpCriterionForSeveralFactorCapacities
