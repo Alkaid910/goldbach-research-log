@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughManyComparisonsInABilinearSum
+
+#print axioms Conjectures.Goldbach.RoughManyComparisonsInABilinearSum
