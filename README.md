@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**37 道普通题，合计 2590 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**38 道普通题，合计 2644 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -43,6 +43,7 @@
 | 任意剩余类的带权双曲线误差界 | 295 | [RoughHyperbolaErrorAtArbitraryResidues.lean](verified/linked/lean/Conjectures/Goldbach/RoughHyperbolaErrorAtArbitraryResidues.lean) |
 | 试除扫描与最小质因子 | 7 | [TmShiftedFactorScan.lean](verified/lean/Conjectures/Goldbach/TmShiftedFactorScan.lean) |
 | 18 状态机的向内试除与判素出口 | 7 | [TmInwardFactorScan.lean](verified/lean/Conjectures/Goldbach/TmInwardFactorScan.lean) |
+| 交叉乘积差的零点计数与最大公约数平均 | 54 | [RoughAverageGcdOfCrossProductDifferences.lean](verified/linked/lean/Conjectures/Goldbach/RoughAverageGcdOfCrossProductDifferences.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 

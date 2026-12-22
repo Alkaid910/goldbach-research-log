@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughAverageGcdOfCrossProductDifferences
+
+#print axioms Conjectures.Goldbach.RoughAverageGcdOfCrossProductDifferences

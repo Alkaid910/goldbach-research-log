@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 37 道普通题，共获得 **2590 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 38 道普通题，共获得 **2644 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -41,6 +41,7 @@
 | 乘积落入任意剩余类时，加权格点计数能偏离主项多远？ | 295 | [RoughHyperbolaErrorAtArbitraryResidues](linked/lean/Conjectures/Goldbach/RoughHyperbolaErrorAtArbitraryResidues.lean) | [3cbd43c](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3cbd43c2e6ee01064d38fd1279739f31008cc378) |
 | 怎样把每次试除的轨迹接成一次完整的最小质因子搜索？ | 7 | [TmShiftedFactorScan](lean/Conjectures/Goldbach/TmShiftedFactorScan.lean) | [a5c2fb1](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a5c2fb1ad4a1d529dfcb9f9dd4974e1dde2a84fa) |
 | 已知单轮商余扫描正确，整段程序会在哪一步找到最小因子或确认素数？ | 7 | [TmInwardFactorScan](lean/Conjectures/Goldbach/TmInwardFactorScan.lean) | [0d35d7b](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0d35d7beaa273ababe72b6c7b603c57c27733d02) |
+| 两组三元组产生多少相同频率？频率不同的时候，模数与频率差的最大公约数平均有多大？ | 54 | [RoughAverageGcdOfCrossProductDifferences](linked/lean/Conjectures/Goldbach/RoughAverageGcdOfCrossProductDifferences.lean) | [c6293fb](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c6293fb9ee5b486f1e49774faf3f4d9177ab221b) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -284,6 +285,10 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 从初始磁带开始，证明每一轮的商、正余数和回写位置都与下一轮对齐。用最小停止下标同时处理合数和素数，覆盖完全平方数和 n=4、5 的边界，并核对每个检查点的时刻。
 
+## 38 · 两组三元组产生多少相同频率？频率不同的时候，模数与频率差的最大公约数平均有多大？
+
+交换两组三元组的坐标，把频率相等改写成三因子乘积相等，用 Piltz 约数函数的二次矩处理。非零差按公因数分组，每个固定距离至多对应左右两个值，再用平方和控制重数。
+
 ## 本地复核
 
 下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -311,7 +316,7 @@ lake env lean CheckTmShiftedFactorScan.lean
 lake env lean CheckTmInwardFactorScan.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 37 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。140 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 38 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。145 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
 
 ## 社区依赖复核
 
@@ -384,5 +389,29 @@ lake env lean CheckTmInwardFactorScan.lean
   lake exe cache get
   lake build Conjectures.Goldbach.RoughHyperbolaErrorAtArbitraryResidues
   lake env lean "$checks/CheckRoughHyperbolaErrorAtArbitraryResidues.lean"
+)
+```
+
+### RoughAverageGcdOfCrossProductDifferences
+
+主文件和 4 个辅助文件与[上游公开提交](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c6293fb9ee5b486f1e49774faf3f4d9177ab221b)一致，另用到社区的 1 个已核验模块。社区模块由各自作者完成，未算入我的源码或积分。清单分别记录[本题文件](linked/RoughAverageGcdOfCrossProductDifferences/Source-SHA256SUMS)和[社区依赖](linked/RoughAverageGcdOfCrossProductDifferences/Import-SHA256SUMS)的 SHA-256。
+
+从本仓库的 `verified/` 目录出发，在独立的临时目录里取出上游工程。以下命令会对照清单校验两组文件，再用上游锁定的依赖编译定理。首次构建可能需要较长时间。
+
+```sh
+(
+  set -e
+  workdir=$(mktemp -d)
+  checks="$PWD/linked/RoughAverageGcdOfCrossProductDifferences"
+  git init -q "$workdir"
+  git -C "$workdir" fetch --depth=1 https://github.com/CGandGameEngineLearner/goldbach-proofs.git c6293fb9ee5b486f1e49774faf3f4d9177ab221b
+  git -C "$workdir" checkout --detach FETCH_HEAD
+  cd "$workdir"
+  shasum -a 256 -c "$checks/Source-SHA256SUMS"
+  shasum -a 256 -c "$checks/Import-SHA256SUMS"
+  cd lean
+  lake exe cache get
+  lake build Conjectures.Goldbach.RoughAverageGcdOfCrossProductDifferences
+  lake env lean "$checks/CheckRoughAverageGcdOfCrossProductDifferences.lean"
 )
 ```
