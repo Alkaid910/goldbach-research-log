@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 18 道普通题，共获得 **720 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 22 道普通题，共获得 **1174 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -22,6 +22,10 @@
 | 能否构造任意大的最小冲突集？ | 23 | [TmUnboundedMinimalScanConflict](lean/Conjectures/Goldbach/TmUnboundedMinimalScanConflict.lean) | [f186e9e](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f186e9e9a968b706465fd21568891b620a17a522) |
 | 怎样把远端一位写到指定位置，再清除临时标记？ | 21 | [TmMaskedScatterAndCleanup](lean/Conjectures/Goldbach/TmMaskedScatterAndCleanup.lean) | [f81e142](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f81e142fd8a822dd7d874af68054f173a0bf0ba4) |
 | 一次异或更新后，机器能否直接再运行？ | 25 | [TmReentrantToggleExcursion](lean/Conjectures/Goldbach/TmReentrantToggleExcursion.lean) | [bf4ac6f](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/bf4ac6f90664e1898a2a62759c8eb32884cd2a3a) |
+| 把冯·曼戈尔特函数换成素数权，频谱改变了多少？ | 113 | [FerrNextTentPowerParseval](lean/Conjectures/Goldbach/FerrNextTentPowerParseval.lean) | [0772874](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0772874e5693df59003bd6001ef86417d4dbf32b) |
+| 奇特征为什么能把相关和写成两组差分？ | 113 | [FerrNextPacketOddTranslate](lean/Conjectures/Goldbach/FerrNextPacketOddTranslate.lean) | [872d17f](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/872d17fe500601c50086943c1c361687cc4ca872) |
+| 相关核取共轭后，移位怎样变化？ | 113 | [FerrNextPacketAdjointShift](lean/Conjectures/Goldbach/FerrNextPacketAdjointShift.lean) | [ab87677](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ab876776d2b9a08b577bc6a358d19d1967d4d6e4) |
+| 怎样用行和与列和控制远频项？ | 115 | [FerrNextPacketGapSchur](lean/Conjectures/Goldbach/FerrNextPacketGapSchur.lean) | [8d534c8](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8d534c881db65a9e632863296d249381a7f08a2f) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -183,6 +187,24 @@ $$\sum_i r_i + 2R + 1$$
 
 去程在第 1 格和第 $h+1$ 格各留一个空位，保留第 $h$ 格的数据。回程见到第一个空位后，下一步专门处理数据位，避免把零数据当成标记。第二个空位通知机器回到起态。下界比较两条只在远端位不同的输入。若从未到达远端，它们就不可能在近端写下不同的结果。
 
+## 19 · 把冯·曼戈尔特函数换成素数权，频谱改变了多少？
+
+三角权记为 $W$。素数权 $P$ 只在素数上取 $\log p$，而 $\Lambda$ 还包括更高次素数幂。两种频谱相减，留下的正是 $W(\Lambda-P)$ 的特征和。在单位群上展开模方，用特征正交性消掉所有不同余项，得到精确等式
+$$\sum_\chi |F_\Lambda(\chi)-F_P(\chi)|^2=\varphi(N)\sum_{a\in(\mathbb Z/N)^\times} W(a)^2(\Lambda(a)-P(a))^2.$$
+
+## 20 · 奇特征为什么能把相关和写成两组差分？
+
+用奇特征 $\omega$ 把求和变量从 $\chi$ 换成 $\chi\omega$。这是特征群上的双射，而且权 $\chi(-1)$ 变号。原和减去平移后的带权项给出原和的两倍。再对两个因子分别作差，就得到题中的差分公式。
+
+## 21 · 相关核取共轭后，移位怎样变化？
+
+先对每一项取共轭，再以 $\chi\eta$ 重新编号。这时两个指标交换，移位变成 $\eta^{-1}$，还剩一个来自负号处取值的因子。由 $\eta(-1)^2=1$ 可得
+$$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
+
+## 22 · 怎样用行和与列和控制远频项？
+
+只保留频差大于 $\delta$ 的项。指数因子模长为一，所以取绝对值后时间参数消失。再用 $2|a_j a_k|\le |a_j|^2+|a_k|^2$ 分开两个指标。若截断矩阵的绝对行和及列和都不超过 $B$，则远频项总量至多为 $B\sum_j |a_j|^2$。
+
 ## 本地复核
 
 安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -192,6 +214,10 @@ lake exe cache get
 lake build
 lake env lean Check.lean
 lake env lean CheckToggle.lean
+lake env lean CheckFerrNextTentPowerParseval.lean
+lake env lean CheckFerrNextPacketOddTranslate.lean
+lake env lean CheckFerrNextPacketAdjointShift.lean
+lake env lean CheckFerrNextPacketGapSchur.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。[Check.lean](Check.lean) 和 [CheckToggle.lean](CheckToggle.lean) 合计导入 18 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。54 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。上面的复核文件分批导入 22 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。58 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。

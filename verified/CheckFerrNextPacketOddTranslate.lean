@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.FerrNextPacketOddTranslate
+
+#print axioms Conjectures.Goldbach.FerrNextPacketOddTranslate

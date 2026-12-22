@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**18 道普通题，合计 720 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**22 道普通题，合计 1174 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -24,6 +24,10 @@
 | 任意大的最小扫描冲突集 | 23 | [TmUnboundedMinimalScanConflict.lean](verified/lean/Conjectures/Goldbach/TmUnboundedMinimalScanConflict.lean) |
 | 按掩码写入并清理纸带 | 21 | [TmMaskedScatterAndCleanup.lean](verified/lean/Conjectures/Goldbach/TmMaskedScatterAndCleanup.lean) |
 | 可重复执行的异或更新与最优时间 | 25 | [TmReentrantToggleExcursion.lean](verified/lean/Conjectures/Goldbach/TmReentrantToggleExcursion.lean) |
+| 素数幂修正的平方和 | 113 | [FerrNextTentPowerParseval.lean](verified/lean/Conjectures/Goldbach/FerrNextTentPowerParseval.lean) |
+| 奇特征平移与差分 | 113 | [FerrNextPacketOddTranslate.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketOddTranslate.lean) |
+| 移位相关核的共轭 | 113 | [FerrNextPacketAdjointShift.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketAdjointShift.lean) |
+| 频差截断的 Schur 估计 | 115 | [FerrNextPacketGapSchur.lean](verified/lean/Conjectures/Goldbach/FerrNextPacketGapSchur.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 

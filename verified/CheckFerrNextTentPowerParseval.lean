@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.FerrNextTentPowerParseval
+
+#print axioms Conjectures.Goldbach.FerrNextTentPowerParseval

@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.FerrNextPacketAdjointShift
+
+#print axioms Conjectures.Goldbach.FerrNextPacketAdjointShift
