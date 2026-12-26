@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 42 道普通题，共获得 **3257 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 43 道普通题，共获得 **3269 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -46,6 +46,7 @@
 | 只掌握短子集上的上界，怎样同时限制加权总量和固定大小的行数？ | 45 | [RoughShortSubsetIncidenceAndRankMoments](lean/Conjectures/Goldbach/RoughShortSubsetIncidenceAndRankMoments.lean) | [d25e26f](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d25e26f76494a477b703b17c4bc141f775cc5ead) |
 | 两个截断尺度相差任意大时，怎样证明同一个积分衰减界？ | 253 | [RoughTwoScaleDecayOfTheLogarithmicKernel](lean/Conjectures/Goldbach/RoughTwoScaleDecayOfTheLogarithmicKernel.lean) | [f3ef573](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/f3ef573fd9b151f3c83961517471d11e01a2f6fe) |
 | 给两组下标加上多条大小比较后，复数双线性和的上界会增加多少？ | 21 | [RoughManyComparisonsInABilinearSum](lean/Conjectures/Goldbach/RoughManyComparisonsInABilinearSum.lean) | [2c6cc27](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/2c6cc271597279fd21f976efdaa525f8ec235d3b) |
+| 去掉区间两端后，素数的对数权重之和还能达到区间长度的 99% 吗？ | 12 | [AtgPrimeMassFloor](lean/Conjectures/Goldbach/AtgPrimeMassFloor.lean) | [42f0f2d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/42f0f2d511550a6d841560a75ef44fac75c76f61) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -309,6 +310,10 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 把每条比较按最高位拆开。最高位相同的部分取两组符号权重的平均，就能同时保留两块对角项。最高位不同且满足条件的部分只需一次原始估计。先对位数归纳，再对比较条数归纳。
 
+## 43 · 去掉区间两端后，素数的对数权重之和还能达到区间长度的 99% 吗？
+
+对充分大的偶数 n，可以。用切比雪夫函数 θ 表示不超过 n − 3 的所有素数的对数之和，再减去 log 2。由素数定理，θ(n − 3) 最终超过 0.995(n − 3)。多出的 0.005n 足以补上区间端点和 log 2 的损失，从而得到题目要求的 0.99n 下界。
+
 ## 本地复核
 
 下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -337,9 +342,10 @@ lake env lean CheckTmInwardFactorScan.lean
 lake env lean CheckRoughShortSubsetIncidenceAndRankMoments.lean
 lake env lean CheckRoughTwoScaleDecayOfTheLogarithmicKernel.lean
 lake env lean CheckRoughManyComparisonsInABilinearSum.lean
+lake env lean CheckAtgPrimeMassFloor.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 42 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。162 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 43 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。163 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
 
 ## 社区依赖复核
 

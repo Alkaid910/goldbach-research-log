@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**42 道普通题，合计 3257 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**43 道普通题，合计 3269 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -48,6 +48,7 @@
 | 短子集如何控制两类加权计数 | 45 | [RoughShortSubsetIncidenceAndRankMoments.lean](verified/lean/Conjectures/Goldbach/RoughShortSubsetIncidenceAndRankMoments.lean) |
 | 对数核的双尺度衰减 | 253 | [RoughTwoScaleDecayOfTheLogarithmicKernel.lean](verified/lean/Conjectures/Goldbach/RoughTwoScaleDecayOfTheLogarithmicKernel.lean) |
 | 多重比较条件下的双线性和 | 21 | [RoughManyComparisonsInABilinearSum.lean](verified/lean/Conjectures/Goldbach/RoughManyComparisonsInABilinearSum.lean) |
+| 素数对数权重的下界 | 12 | [AtgPrimeMassFloor.lean](verified/lean/Conjectures/Goldbach/AtgPrimeMassFloor.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
