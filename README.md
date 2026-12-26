@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**44 道普通题，合计 3769 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**45 道普通题，合计 4119 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -50,6 +50,7 @@
 | 多重比较条件下的双线性和 | 21 | [RoughManyComparisonsInABilinearSum.lean](verified/lean/Conjectures/Goldbach/RoughManyComparisonsInABilinearSum.lean) |
 | 素数对数权重的下界 | 12 | [AtgPrimeMassFloor.lean](verified/lean/Conjectures/Goldbach/AtgPrimeMassFloor.lean) |
 | 用平移重合次数控制素数对数量 | 500 | [RoughShiftCertificate.lean](verified/lean/Conjectures/Goldbach/RoughShiftCertificate.lean) |
+| 局部能量受限的稀疏数列 | 350 | [RedLocalEnergyIslands.lean](verified/lean/Conjectures/Goldbach/RedLocalEnergyIslands.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
