@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughS0BinomialMarkedBandAndPrimorialShiftCore
+
+#print axioms Conjectures.Goldbach.RoughS0BinomialMarkedBandAndPrimorialShiftCore

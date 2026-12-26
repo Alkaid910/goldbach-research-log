@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**49 道普通题，合计 4167 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**50 道普通题，合计 4203 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -55,6 +55,7 @@
 | 列和为零的符号矩阵 | 12 | [RedSignedDiagonalObstruction.lean](verified/lean/Conjectures/Goldbach/RedSignedDiagonalObstruction.lean) |
 | 刘维尔函数对偶数个素因子的计数界 | 12 | [RedFifthSignConcentration.lean](verified/lean/Conjectures/Goldbach/RedFifthSignConcentration.lean) |
 | 交替符号与偶数长度前缀 | 12 | [RedSignedBucketCancellation.lean](verified/lean/Conjectures/Goldbach/RedSignedBucketCancellation.lean) |
+| 截断二项式权重与素因子乘积 | 36 | [RoughS0BinomialMarkedBandAndPrimorialShiftCore.lean](verified/lean/Conjectures/Goldbach/RoughS0BinomialMarkedBandAndPrimorialShiftCore.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
