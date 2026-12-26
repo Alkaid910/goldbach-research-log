@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RoughS0BalancedAdversaryOvershootAndL1Core
+
+#print axioms Conjectures.Goldbach.RoughS0BalancedAdversaryOvershootAndL1Core
