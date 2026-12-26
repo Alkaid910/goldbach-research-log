@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RedSignedBucketCancellation
+
+#print axioms Conjectures.Goldbach.RedSignedBucketCancellation

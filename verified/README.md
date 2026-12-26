@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 46 道普通题，共获得 **4131 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 49 道普通题，共获得 **4167 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -50,6 +50,9 @@
 | 平移重合次数的上界怎样推出素数对下界？ | 500 | [RoughShiftCertificate](lean/Conjectures/Goldbach/RoughShiftCertificate.lean) | [85646b7](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/85646b726756f31c415251b6e768c99ef0e52623) |
 | 每个受限的等差数列上能量至多为 1，还能有无穷多个非零偶数项吗？ | 350 | [RedLocalEnergyIslands](lean/Conjectures/Goldbach/RedLocalEnergyIslands.lean) | [e77483a](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e77483a113167a1255acbd4516655c3682078ed3) |
 | 怎样构造任意大的整数，使五次幂筛选模型中的边界等式同时取等？ | 12 | [RedFifthBoundaryModel](lean/Conjectures/Goldbach/RedFifthBoundaryModel.lean) | [83f2ab1](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/83f2ab1fad92ab689e31b64b5ff9bf34c8100820) |
+| 两个符号矩阵都满足每列和为零，行和的平方和还能相差多大？ | 12 | [RedSignedDiagonalObstruction](lean/Conjectures/Goldbach/RedSignedDiagonalObstruction.lean) | [727d8f8](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/727d8f8b90e17f12c92aefe52aca3d2e786453db) |
+| 怎样从刘维尔函数之和的上界控制恰有两个或四个素因子的余项？ | 12 | [RedFifthSignConcentration](lean/Conjectures/Goldbach/RedFifthSignConcentration.lean) | [20052be](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/20052be7e17dda6f68f75ceb5391a85424669adf) |
+| 所有偶数长度的前缀和都为零，两个符号序列的内积能否达到最小值？ | 12 | [RedSignedBucketCancellation](lean/Conjectures/Goldbach/RedSignedBucketCancellation.lean) | [d92dd29](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d92dd2908c22fd7c2104d97c93535f82648bb955) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -329,6 +332,18 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 给定下界 $b$，取 $m=10(b+1)$，将它按 $3:5:2$ 分成 $t,u,v$。三部分都是正整数。代入后 $10t=3m$、$5v=m$ 和 $5(u+v)=2m+5t$ 同时成立。这里构造的是满足这些等式的整数模型，没有把这一比例假设成实际素数的分布。
 
+## 47 · 两个符号矩阵都满足每列和为零，行和的平方和还能相差多大？
+
+给长度 $2k$ 的向量 $s$ 的前 $k$ 项赋值 $1$，后 $k$ 项赋值 $-1$。令 $A_{ij}=s_i$、$B_{ij}=s_i s_j$。两者每列的和都是零，$B$ 每行的和也为零。$A$ 每行都是常量，行和的绝对值为 $2k$，所以行和的平方和为 $(2k)^3$。
+
+## 48 · 怎样从刘维尔函数之和的上界控制恰有两个或四个素因子的余项？
+
+按重数计算素因子的个数。对每个余项 $m$，个数为 2 或 4 时 $1+\lambda(m)=2$，其他情形下 $1+\lambda(m)\geq 0$。逐项求和得 $2(T_2+T_4)\leq M+L$，代入题设给出的 $L$ 的上界即可。这个证明还保留了更强的一点，即不需要先假设素数对集合为空。
+
+## 49 · 所有偶数长度的前缀和都为零，两个符号序列的内积能否达到最小值？
+
+令第一个序列按 $1,-1$ 交替，第二个序列逐项取反。每相邻两项组成的一对之和为零，用归纳法就能得到所有偶数长度前缀和为零。两个序列在每个位置上的乘积都是 $-1$，相加恰得 $-2k$。
+
 ## 本地复核
 
 下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -361,9 +376,12 @@ lake env lean CheckAtgPrimeMassFloor.lean
 lake env lean CheckRoughShiftCertificate.lean
 lake env lean CheckRedLocalEnergyIslands.lean
 lake env lean CheckRedFifthBoundaryModel.lean
+lake env lean CheckRedSignedDiagonalObstruction.lean
+lake env lean CheckRedFifthSignConcentration.lean
+lake env lean CheckRedSignedBucketCancellation.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 46 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。167 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 49 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。170 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
 
 ## 社区依赖复核
 

@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RedSignedDiagonalObstruction
+
+#print axioms Conjectures.Goldbach.RedSignedDiagonalObstruction

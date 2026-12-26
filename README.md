@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**46 道普通题，合计 4131 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**49 道普通题，合计 4167 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -52,6 +52,9 @@
 | 用平移重合次数控制素数对数量 | 500 | [RoughShiftCertificate.lean](verified/lean/Conjectures/Goldbach/RoughShiftCertificate.lean) |
 | 局部能量受限的稀疏数列 | 350 | [RedLocalEnergyIslands.lean](verified/lean/Conjectures/Goldbach/RedLocalEnergyIslands.lean) |
 | 五次幂筛选的边界比例 | 12 | [RedFifthBoundaryModel.lean](verified/lean/Conjectures/Goldbach/RedFifthBoundaryModel.lean) |
+| 列和为零的符号矩阵 | 12 | [RedSignedDiagonalObstruction.lean](verified/lean/Conjectures/Goldbach/RedSignedDiagonalObstruction.lean) |
+| 刘维尔函数对偶数个素因子的计数界 | 12 | [RedFifthSignConcentration.lean](verified/lean/Conjectures/Goldbach/RedFifthSignConcentration.lean) |
+| 交替符号与偶数长度前缀 | 12 | [RedSignedBucketCancellation.lean](verified/lean/Conjectures/Goldbach/RedSignedBucketCancellation.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 

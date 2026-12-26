@@ -1,0 +1,3 @@
+import Conjectures.Goldbach.RedFifthSignConcentration
+
+#print axioms Conjectures.Goldbach.RedFifthSignConcentration
