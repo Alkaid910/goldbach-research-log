@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 52 道普通题，共获得 **4278 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 53 道普通题，共获得 **4314 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -56,6 +56,7 @@
 | 怎样把标记权重写成二项分布，并估计截断后的质量？ | 36 | [RoughS0BinomialMarkedBandAndPrimorialShiftCore](lean/Conjectures/Goldbach/RoughS0BinomialMarkedBandAndPrimorialShiftCore.lean) | [6a65cbc](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6a65cbcc17df7981a693a10230fff9f7777b8900) |
 | 缩放后哪一段仍能取固定下界 202.9？ | 36 | [RoughS0QrhAlmost1p1ScalingAndFlatFloorCore](lean/Conjectures/Goldbach/RoughS0QrhAlmost1p1ScalingAndFlatFloorCore.lean) | [2014720](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/20147208da30d66a7b9684e4b59143d66c667404) |
 | 清空奇类后，偶类至少要放大多少倍？ | 39 | [RoughS0BalancedAdversaryOvershootAndL1Core](lean/Conjectures/Goldbach/RoughS0BalancedAdversaryOvershootAndL1Core.lean) | [9038b15](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/9038b15c5a4e4797e83cf6d4bb372363ef3c772d) |
+| 参数接近临界值时门槛有多高？两段权重的比例约束能保证多大的总量？ | 36 | [RoughS0TwoSidedRoughPoleAndGapLpCore](lean/Conjectures/Goldbach/RoughS0TwoSidedRoughPoleAndGapLpCore.lean) | [9667061](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/9667061778da74a322e99b1b2c0033bb021cffd2) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -359,6 +360,10 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 把粗数上的原总量拆成偶类 $S_e$ 与奇类 $S_o$。粗数集合外的权重没有变化，奇类被清空，因此偶类必须承接 $S_e+S_o$。逐点放大上限 $M$ 至少为 $(S_e+S_o)/S_e$。当 $S_o>S_e$ 时这个值严格大于 2。若在偶类上统一按最低倍数放大，增加量和奇类的减少量各为 $S_o$，总绝对偏差恰为 $2S_o$。最后用对数的有理上界证明 $(1+\log 2)/\log 2>2.44$。
 
+## 53 · 参数接近临界值时门槛有多高？两段权重的比例约束能保证多大的总量？
+
+由 $\gamma<1/2$ 可知 $1-2\gamma>0$。把原不等式分别解出 $K_0$ 与 $K_0-k_0$ 的门槛，再取 $\gamma=1/2-1/(M+4)$，证明门槛可以超过任意正数 $M$。对后一问，从首项至少为 1 和逐项增长率至少为 $c>1$ 推出前 $g$ 项之和至少为 $(c^g-1)/(c-1)$。题设要求后段之和至少为前段的 $2c/\eta$ 倍，合并便得到总量下界。
+
 ## 本地复核
 
 下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -397,9 +402,10 @@ lake env lean CheckRedSignedBucketCancellation.lean
 lake env lean CheckRoughS0BinomialMarkedBandAndPrimorialShiftCore.lean
 lake env lean CheckRoughS0QrhAlmost1p1ScalingAndFlatFloorCore.lean
 lake env lean CheckRoughS0BalancedAdversaryOvershootAndL1Core.lean
+lake env lean CheckRoughS0TwoSidedRoughPoleAndGapLpCore.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 52 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。173 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 53 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。174 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
 
 ## 社区依赖复核
 

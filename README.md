@@ -2,7 +2,7 @@
 
 ## 已核验的 Lean 证明
 
-**52 道普通题，合计 4278 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
+**53 道普通题，合计 4314 分。** [查看每题得分、证明思路、Lean 源码和本地复核方法](verified/README.md)
 
 | 研究题目 | 得分 | 证明入口 |
 |---|---:|---|
@@ -58,6 +58,7 @@
 | 截断二项式权重与素因子乘积 | 36 | [RoughS0BinomialMarkedBandAndPrimorialShiftCore.lean](verified/lean/Conjectures/Goldbach/RoughS0BinomialMarkedBandAndPrimorialShiftCore.lean) |
 | QRH 缩放系数与下界切换点 | 36 | [RoughS0QrhAlmost1p1ScalingAndFlatFloorCore.lean](verified/lean/Conjectures/Goldbach/RoughS0QrhAlmost1p1ScalingAndFlatFloorCore.lean) |
 | 平衡权重的倍数下界与绝对偏差 | 39 | [RoughS0BalancedAdversaryOvershootAndL1Core.lean](verified/lean/Conjectures/Goldbach/RoughS0BalancedAdversaryOvershootAndL1Core.lean) |
+| 筛法参数的门槛与分段总量下界 | 36 | [RoughS0TwoSidedRoughPoleAndGapLpCore.lean](verified/lean/Conjectures/Goldbach/RoughS0TwoSidedRoughPoleAndGapLpCore.lean) |
 
 本节记录使用 Codex 和 GPT-6 完成的工作。只收录已通过 [Goldbach 研究台](https://www.goldbach.tech/) 核验并由[上游仓库](https://github.com/CGandGameEngineLearner/goldbach-proofs)公开的证明。得分按表中核验结果统计，未计入时长奖励。整数哥德巴赫猜想仍未由这些结果解决。
 
