@@ -1,6 +1,6 @@
 # Goldbach 研究台的 Lean 证明与积分记录
 
-在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 45 道普通题，共获得 **4119 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
+在 [Goldbach 研究台](https://www.goldbach.tech/) 完成了 46 道普通题，共获得 **4131 分**。表中只计这些题的核验得分，不含时长奖励。使用 Codex 和 GPT-6 编写，Lean 4.36.0 核验。
 
 | 问题 | 核验得分 | 本仓库源码 | 上游公开记录 |
 |---|---:|---|---|
@@ -49,6 +49,7 @@
 | 去掉区间两端后，素数的对数权重之和还能达到区间长度的 99% 吗？ | 12 | [AtgPrimeMassFloor](lean/Conjectures/Goldbach/AtgPrimeMassFloor.lean) | [42f0f2d](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/42f0f2d511550a6d841560a75ef44fac75c76f61) |
 | 平移重合次数的上界怎样推出素数对下界？ | 500 | [RoughShiftCertificate](lean/Conjectures/Goldbach/RoughShiftCertificate.lean) | [85646b7](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/85646b726756f31c415251b6e768c99ef0e52623) |
 | 每个受限的等差数列上能量至多为 1，还能有无穷多个非零偶数项吗？ | 350 | [RedLocalEnergyIslands](lean/Conjectures/Goldbach/RedLocalEnergyIslands.lean) | [e77483a](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e77483a113167a1255acbd4516655c3682078ed3) |
+| 怎样构造任意大的整数，使五次幂筛选模型中的边界等式同时取等？ | 12 | [RedFifthBoundaryModel](lean/Conjectures/Goldbach/RedFifthBoundaryModel.lean) | [83f2ab1](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/83f2ab1fad92ab689e31b64b5ff9bf34c8100820) |
 
 前三题研究怎样用有限状态的机器处理任意长度的输入。第一题给出判素子程序的交接条件。第二、三题说明在什么条件下可以把短纸带上的一次运行推广到长纸带，以及哪些短纸带值得检查。要得到完整的机器，还需构造并验证控制器。第四题研究筛法中出现的差分估计。第五、六题研究纸带上信息传递的上限。第七题把筛法里的一类特征求和化简。第八、九题分别研究擦除记录的代价与计算轨迹的相遇条件。第十题估计同一个有理数能由多少组素数倒数差表示。第十一到十四题给出读取、复制和恢复数据所需的时间或控制状态数。第十五、十六题把扫描状态数和着色、周期联系起来。第十七、十八题给出往返更新后可重新运行的机器。这些结果是研究台上的子问题，整数哥德巴赫猜想仍未解决。
 
@@ -324,6 +325,10 @@ $$\overline{C_\eta(j,k)}=\eta(-1)C_{\eta^{-1}}(k,j).$$
 
 取 4 的非负整数次幂的示性函数。题设中的等差数列都落在 $[n,3n]$ 中，而两个不同的 4 的幂至少相差 4 倍。公差为正，所以只有至多一个位置能取值 1，平方和自然不超过 1。与此同时，$4^{b+1}$ 比任意给定界限 $b$ 大，且是偶数。这个例子说明，仅靠这样的局部能量界，无法排除无穷多个例外。
 
+## 46 · 怎样构造任意大的整数，使五次幂筛选模型中的边界等式同时取等？
+
+给定下界 $b$，取 $m=10(b+1)$，将它按 $3:5:2$ 分成 $t,u,v$。三部分都是正整数。代入后 $10t=3m$、$5v=m$ 和 $5(u+v)=2m+5t$ 同时成立。这里构造的是满足这些等式的整数模型，没有把这一比例假设成实际素数的分布。
+
 ## 本地复核
 
 下面的命令复核只依赖 Mathlib 的题目。引用社区模块的题目请看[社区依赖复核](#社区依赖复核)。安装 Lean 工具链管理器 elan 后，在仓库的 `verified/` 目录运行以下命令。Mathlib 的版本已锁定，首次运行需要联网获取依赖。
@@ -355,9 +360,10 @@ lake env lean CheckRoughManyComparisonsInABilinearSum.lean
 lake env lean CheckAtgPrimeMassFloor.lean
 lake env lean CheckRoughShiftCertificate.lean
 lake env lean CheckRedLocalEnergyIslands.lean
+lake env lean CheckRedFifthBoundaryModel.lean
 ```
 
-第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 45 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。166 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
+第 17、18 题各自定义了同名的 `SweepTape` 引理。为保留官方源码，两道题分开导入。两种复核方式合计导入 46 个成品定理并打印公理依赖。本次复核均只列出 `propext`、`Classical.choice`、`Quot.sound`。167 份证明源码与上游公开版本逐字节一致，见 [SHA-256 清单](SHA256SUMS)。源码沿用上游的 [Apache 2.0 许可证](LICENSE)。
 
 ## 社区依赖复核
 
